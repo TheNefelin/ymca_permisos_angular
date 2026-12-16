@@ -1,0 +1,5 @@
+export interface NavigateModel {
+  label: string;
+  route: string;
+  enabled: boolean;
+}

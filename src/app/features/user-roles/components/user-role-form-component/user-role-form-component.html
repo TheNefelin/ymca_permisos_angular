@@ -1,0 +1,37 @@
+<div class="modal modal-open">
+  <div class="modal-box">
+    <h3 class="font-bold text-lg">{{ model() ? 'Editar rol' : 'Nuevo rol' }}</h3>
+
+    <form class="py-4" (ngSubmit)="onSubmit()">
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Nombre del rol</legend>
+        <input
+          class="input w-full"
+          [class.input-error]="fieldErrors()['name']"
+          type="text"
+          placeholder="Ej: director"
+          name="name"
+          maxlength="50"
+          [ngModel]="name()"
+          (ngModelChange)="onNameChange($event)" />
+        @if (fieldErrors()['name']) {
+          <p class="text-error text-xs">{{ fieldErrors()['name'] }}</p>
+        }
+      </fieldset>
+
+      @if (serverError()) {
+        <app-message-error-component [errorMessage]="serverError()" />
+      }
+
+      <div class="modal-action">
+        <app-button-component icon="cancel" textBtn="Cancelar" (clicked)="onClose()" />
+        <app-button-component
+          [icon]="model() ? 'save' : 'create'"
+          [textBtn]="isSaving() ? 'Guardando…' : (model() ? 'Guardar' : 'Crear')"
+          [disabled]="isSaving()"
+          (clicked)="onSubmit()" />
+      </div>
+    </form>
+  </div>
+  <div class="modal-backdrop" (click)="onClose()"></div>
+</div>

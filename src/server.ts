@@ -1,3 +1,5 @@
+import './server/env';
+
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,
@@ -6,11 +8,16 @@ import {
 } from '@angular/ssr/node';
 import express from 'express';
 import { join } from 'node:path';
+import { getAllowedHosts } from '@server/config';
+import { apiProxy } from '@server/proxy/api-proxy';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
-const angularApp = new AngularNodeAppEngine();
+const angularApp = new AngularNodeAppEngine({ allowedHosts: getAllowedHosts() });
+
+// API: proxy same-origin hacia FastAPI (detalle en server/proxy/api-proxy.ts).
+app.use('/ssr-api', apiProxy);
 
 /**
  * Example Express Rest API endpoints can be defined here.

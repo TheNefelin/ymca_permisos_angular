@@ -1,0 +1,101 @@
+<div class="grid grid-cols-1 gap-2">
+  <!-- Encabezado -->
+  <section class="flex gap-2 justify-between bg-base-200 shadow-md p-4">
+    <span class="font-bold text-2xl px-2">Áreas</span>
+  </section>
+
+  <!-- Filtros -->
+  <app-pagination-filter-component
+    (filterChange)="onFilterChange($event)" />
+
+  <!-- Errores -->
+  @if (areas.listErrorMessage()) {
+    <app-message-error-component [errorMessage]="areas.listErrorMessage()" />
+  }
+
+  @if (areas.mutationError() && !areas.showModal()) {
+    <app-message-error-component [errorMessage]="areas.mutationError()" />
+  }
+
+  <!-- Listado -->
+  <div class="bg-base-100 rounded-box shadow-md min-w-0">
+    <div class="flex justify-between items-center px-2 pt-2">
+      <div class="text-xs opacity-60 tracking-wide">Áreas {{ areas.total() }}</div>
+      <div class="flex items-center gap-2">
+        <app-button-component [icon]="'create'" textBtn="Nueva área" (clicked)="onCreate()" />
+        <app-button-component [icon]="'refresh'" textBtn="Refrescar" (clicked)="onRefresh()" />
+        <app-pagination-component
+          [currentPage]="pagination.currentPage()"
+          [totalPages]="areas.totalPages()"
+          (nextPage)="pagination.nextPage()"
+          (prevPage)="pagination.prevPage()" />
+      </div>
+    </div>
+
+    @if (areas.isLoading()) {
+      <div class="flex justify-center p-4">
+        <app-loading-component />
+      </div>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th class="w-full">Nombre</th>
+              <th>Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of areas.dataList(); track item.id_area) {
+              <tr class="hover:bg-base-200">
+                <td class="py-1">
+                  <div class="text-2xl font-thin opacity-30 tabular-nums">{{ item.id_area }}</div>
+                </td>
+                <td class="py-1 w-full">
+                  <div class="text-xs uppercase font-semibold opacity-60">{{ item.name }}</div>
+                </td>
+                <td class="py-1 text-center">
+                  <app-is-enabled-component [isEnabled]="item.is_enabled" />
+                </td>
+                <td class="py-1 whitespace-nowrap">
+                  <div class="flex gap-1 justify-end">
+                    <app-button-component
+                      (clicked)="onToggle(item)"
+                      [icon]="item.is_enabled ? 'disable' : 'enable'"
+                      [textBtn]="item.is_enabled ? 'Desactivar' : 'Activar'" />
+                    <app-button-component (clicked)="onEdit(item)" [icon]="'edit'" />
+                    <app-button-component (clicked)="onDelete(item)" [icon]="'delete'" />
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="text-center opacity-60 py-6">No hay áreas registradas.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <div class="flex justify-end p-2">
+      <app-pagination-component
+        [currentPage]="pagination.currentPage()"
+        [totalPages]="areas.totalPages()"
+        (nextPage)="pagination.nextPage()"
+        (prevPage)="pagination.prevPage()" />
+    </div>
+  </div>
+</div>
+
+@if (areas.showModal()) {
+  <!-- Modal -->
+  <app-area-form-component
+    [model]="areas.selectedItem()"
+    [isSaving]="areas.isSaving()"
+    [serverError]="areas.mutationError()"
+    (submitted)="onSubmit($event)"
+    (closed)="onClear()" />
+}

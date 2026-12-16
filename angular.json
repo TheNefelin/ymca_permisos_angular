@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "ymca_permisos_angular_spike": {
+    "ymca_permisos_angular": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -64,10 +64,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "ymca_permisos_angular_spike:build:production"
+              "buildTarget": "ymca_permisos_angular:build:production"
             },
             "development": {
-              "buildTarget": "ymca_permisos_angular_spike:build:development"
+              "buildTarget": "ymca_permisos_angular:build:development"
             }
           },
           "defaultConfiguration": "development"

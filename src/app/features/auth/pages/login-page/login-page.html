@@ -1,0 +1,13 @@
+<section class="grid gap-2 justify-center items-center p-4 h-full">
+
+  <div>
+    <app-login-google-component
+      [loading]="loading()"
+      (login)="loginGoogle()"/>
+
+    @if (errorMessage()) {
+      <app-message-error-component [errorMessage]="errorMessage()" />
+    }
+  </div>
+
+</section>

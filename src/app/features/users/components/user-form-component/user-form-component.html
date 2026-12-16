@@ -1,0 +1,98 @@
+<div class="modal modal-open">
+  <div class="modal-box">
+    <h3 class="font-bold text-lg">{{ isEditing() ? 'Editar usuario' : 'Nuevo usuario' }}</h3>
+
+    <form class="py-4" (ngSubmit)="onSubmit()">
+      @if (!isEditing()) {
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Colaborador (opcional)</legend>
+          @if (selectedCollaborator(); as selected) {
+            <div class="flex items-center gap-2">
+              <span class="badge badge-soft badge-secondary">
+                {{ selected.first_name }} {{ selected.last_name }} · {{ selected.rut }}
+              </span>
+              <app-button-component icon="clear" (clicked)="onClearCollaborator()" />
+            </div>
+          } @else {
+            <input
+              class="input w-full"
+              type="search"
+              placeholder="Buscar por nombre o RUT..."
+              maxlength="100"
+              (input)="onSearchInput($event)" />
+
+            @if (collaboratorRX.isLoading()) {
+              <span class="loading loading-spinner loading-sm"></span>
+            }
+
+            @if (collaboratorRX.value(); as result) {
+              @if (result.items.length) {
+                <ul class="menu bg-base-200 rounded-box max-h-48 overflow-y-auto">
+                  @for (collaborator of result.items; track collaborator.id_collaborator) {
+                    <li>
+                      <button type="button" (click)="onSelectCollaborator(collaborator)">
+                        {{ collaborator.first_name }} {{ collaborator.last_name }} · {{ collaborator.rut }}
+                      </button>
+                    </li>
+                  }
+                </ul>
+              }
+            }
+          }
+        </fieldset>
+      }
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Correo</legend>
+        <input
+          class="input w-full"
+          [class.input-error]="fieldErrors()['email']"
+          type="email"
+          maxlength="255"
+          [value]="formData().email"
+          [disabled]="isEmailLocked()"
+          (input)="onEmailChange($any($event.target).value)" />
+        @if (fieldErrors()['email']) {
+          <p class="text-error text-xs">{{ fieldErrors()['email'] }}</p>
+        }
+        @if (isEmailLocked()) {
+          <p class="text-xs opacity-60">El correo se gestiona con la identidad de Google.</p>
+        } @else if (isEditing()) {
+          <p class="text-xs opacity-60">Puedes cambiar el correo porque aún no hay identidad de Google vinculada.</p>
+        }
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Rol</legend>
+        <select
+          class="select w-full"
+          [class.select-error]="fieldErrors()['role']"
+          name="user_role"
+          [ngModel]="formData().userRoleId"
+          (ngModelChange)="onRoleChange($event)">
+          <option [value]="0" disabled>Selecciona un rol</option>
+          @for (role of roles(); track role.id_user_role) {
+            <option [value]="role.id_user_role">{{ role.name }}</option>
+          }
+        </select>
+        @if (fieldErrors()['role']) {
+          <p class="text-error text-xs">{{ fieldErrors()['role'] }}</p>
+        }
+      </fieldset>
+
+      @if (serverError()) {
+        <app-message-error-component [errorMessage]="serverError()" />
+      }
+
+      <div class="modal-action">
+        <app-button-component icon="cancel" textBtn="Cancelar" (clicked)="onClose()" />
+        <app-button-component
+          [icon]="isEditing() ? 'save' : 'create'"
+          [textBtn]="isSaving() ? 'Guardando…' : (isEditing() ? 'Guardar' : 'Crear')"
+          [disabled]="isSaving()"
+          (clicked)="onSubmit()" />
+      </div>
+    </form>
+  </div>
+  <div class="modal-backdrop" (click)="onClose()"></div>
+</div>

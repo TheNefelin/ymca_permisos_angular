@@ -1,0 +1,112 @@
+<div class="grid grid-cols-1 gap-2">
+  <!-- Encabezado -->
+  <section class="flex gap-2 justify-between bg-base-200 shadow-md p-4">
+    <span class="font-bold text-2xl px-2">Usuarios</span>
+  </section>
+
+  <!-- Filtros -->
+  <app-pagination-filter-component
+    (filterChange)="onFilterChange($event)" />
+
+  <!-- Errores -->
+  @if (users.listErrorMessage()) {
+    <app-message-error-component [errorMessage]="users.listErrorMessage()" />
+  }
+
+  @if (users.mutationError() && !users.showModal()) {
+    <app-message-error-component [errorMessage]="users.mutationError()" />
+  }
+
+  <!-- Listado -->
+  <div class="bg-base-100 rounded-box shadow-md min-w-0">
+    <div class="flex justify-between items-center px-2 pt-2">
+      <div class="text-xs opacity-60 tracking-wide">Usuarios {{ users.total() }}</div>
+      <div class="flex items-center gap-2">
+        <app-button-component [icon]="'create'" textBtn="Nuevo Usuario" (clicked)="onCreate()" />
+        <app-button-component [icon]="'refresh'" textBtn="Refrescar" (clicked)="onRefresh()" />
+        <app-pagination-component
+          [currentPage]="pagination.currentPage()"
+          [totalPages]="users.totalPages()"
+          (nextPage)="pagination.nextPage()"
+          (prevPage)="pagination.prevPage()" />
+      </div>
+    </div>
+
+    @if (users.isLoading()) {
+      <div class="flex justify-center p-4">
+        <app-loading-component />
+      </div>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th>Email</th>
+              <th class="w-full">Colaborador</th>
+              <th class="text-center">Rol</th>
+              <th>Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users.dataList(); track user.id_user) {
+              <tr class="hover:bg-base-200">
+                <td class="py-1 whitespace-nowrap tabular-nums opacity-60">{{ user.id_user }}</td>
+                <td class="py-1 whitespace-nowrap font-semibold">{{ user.email }}</td>
+                <td class="py-1 w-full whitespace-nowrap">
+                  @if (user.collaborator) {
+                    <div>{{ user.collaborator.first_name }} {{ user.collaborator.last_name }}</div>
+                    <div class="text-xs opacity-60">{{ user.collaborator.rut }}</div>
+                  } @else {
+                    <span class="text-xs opacity-60">Sin colaborador</span>
+                  }
+                </td>
+                <td class="py-1 whitespace-nowrap">
+                  <span class="badge badge-soft badge-secondary">{{ user.user_role.name }}</span>
+                </td>
+                <td class="py-1">
+                  <app-is-enabled-component [isEnabled]="user.is_enabled" />
+                </td>
+                <td class="py-1 whitespace-nowrap">
+                  <div class="flex gap-1 justify-end">
+                    <app-button-component
+                      (clicked)="onToggle(user)"
+                      [icon]="user.is_enabled ? 'disable' : 'enable'"
+                      [textBtn]="user.is_enabled ? 'Desactivar' : 'Activar'" />
+                    <app-button-component (clicked)="onEdit(user)" [icon]="'edit'" />
+                    <app-button-component (clicked)="onDelete(user)" [icon]="'delete'" />
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="text-center opacity-60 py-6">No hay usuarios registrados.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <div class="flex justify-end p-2">
+      <app-pagination-component
+        [currentPage]="pagination.currentPage()"
+        [totalPages]="users.totalPages()"
+        (nextPage)="pagination.nextPage()"
+        (prevPage)="pagination.prevPage()" />
+    </div>
+  </div>
+</div>
+
+@if (users.showModal()) {
+  <!-- Modal -->
+  <app-user-form-component
+    [model]="users.selectedItem()"
+    [roles]="roles()"
+    [isSaving]="users.isSaving()"
+    [serverError]="users.mutationError()"
+    (submitted)="onSubmit($event)"
+    (created)="onCreateUser($event)"
+    (closed)="onClear()" />
+}

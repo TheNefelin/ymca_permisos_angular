@@ -1,12 +1,13 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ToastComponent } from '@shared/components/toast-component/toast-component';
+import { ModalConfirmComponent } from '@shared/components/modal-confirm-component/modal-confirm-component';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ToastComponent, ModalConfirmComponent],
   selector: 'app-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('ymca_permisos_angular_spike');
+  protected readonly title = signal('YMCA');
 }

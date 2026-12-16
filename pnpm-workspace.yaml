@@ -1,0 +1,7 @@
+allowBuilds:
+  # Necesarios para build/watch/cache de Angular.
+  '@parcel/watcher': true
+  esbuild: true
+  lmdb: true
+  # Acelerador opcional: no hace falta compilarlo.
+  msgpackr-extract: false

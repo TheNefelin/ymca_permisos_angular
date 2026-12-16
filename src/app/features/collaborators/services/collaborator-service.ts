@@ -1,0 +1,45 @@
+import { inject, Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { ApiService } from '@core/services/api-service';
+import { Collaborator, CollaboratorRequest, UnionStatus } from '@features/collaborators/models/collaborator-models';
+import { PaginationResponse } from '@shared/models/pagination-model';
+import { API_ENDPOINTS } from '@shared/constants/routes-constant';
+
+@Injectable({ providedIn: 'root' })
+export class CollaboratorService {
+  private readonly apiService = inject(ApiService);
+
+  private endpoint(page: number, limit: number, search = ''): string {
+    let endpoint = `${API_ENDPOINTS.COLLABORATORS}?page=${page}&limit=${limit}`;
+    if (search) endpoint += `&search=${encodeURIComponent(search)}`;
+    return endpoint;
+  }
+
+  getAllUrl(page = 1, limit = 100, search = ''): string {
+    return this.apiService.url(this.endpoint(page, limit, search));
+  }
+
+  getAll(page = 1, limit = 100, search = ''): Observable<PaginationResponse<Collaborator>> {
+    return this.apiService.get<PaginationResponse<Collaborator>>(this.endpoint(page, limit, search));
+  }
+
+  getById(id: number): Observable<Collaborator> {
+    return this.apiService.get<Collaborator>(`${API_ENDPOINTS.COLLABORATORS}/${id}`);
+  }
+
+  getUnionStatuses(): Observable<UnionStatus[]> {
+    return this.apiService.get<UnionStatus[]>(`${API_ENDPOINTS.COLLABORATORS}/union-statuses`);
+  }
+
+  create(data: CollaboratorRequest): Observable<Collaborator> {
+    return this.apiService.post<Collaborator, CollaboratorRequest>(API_ENDPOINTS.COLLABORATORS, data);
+  }
+
+  update(id: number, data: CollaboratorRequest): Observable<Collaborator> {
+    return this.apiService.put<Collaborator, CollaboratorRequest>(`${API_ENDPOINTS.COLLABORATORS}/${id}`, data);
+  }
+
+  delete(id: number): Observable<void> {
+    return this.apiService.delete<void>(`${API_ENDPOINTS.COLLABORATORS}/${id}`);
+  }
+}

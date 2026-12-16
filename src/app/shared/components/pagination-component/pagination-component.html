@@ -1,0 +1,5 @@
+<div class="join">
+  <button class="join-item btn btn-sm" [disabled]="currentPage() <= 1" (click)="prevPage.emit()">«</button>
+  <button class="join-item btn btn-sm">Página {{ currentPage() }} de {{ totalPages() }}</button>
+  <button class="join-item btn btn-sm" [disabled]="currentPage() >= totalPages()" (click)="nextPage.emit()">»</button>
+</div>

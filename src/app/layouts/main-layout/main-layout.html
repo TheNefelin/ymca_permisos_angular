@@ -1,0 +1,17 @@
+<div class="drawer lg:drawer-open min-h-screen">
+  <input id="main-drawer" type="checkbox" class="drawer-toggle" />
+
+  <!-- Contenido -->
+  <div class="drawer-content flex flex-col">
+    <app-main-navbar-component [user]="user()" (logout)="logout()" />
+
+    <main class="flex-1 p-2 lg:p-4">
+      <router-outlet />
+    </main>
+
+    <app-footer-component/>
+  </div>
+
+  <!-- Menú lateral -->
+  <app-main-sidebar-component [items]="menuItems()" />
+</div>

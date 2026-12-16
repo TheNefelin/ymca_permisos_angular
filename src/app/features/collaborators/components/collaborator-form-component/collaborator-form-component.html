@@ -1,0 +1,134 @@
+<div class="modal modal-open">
+  <div class="modal-box">
+    <h3 class="font-bold text-lg">{{ model() ? 'Editar colaborador' : 'Nuevo colaborador' }}</h3>
+
+    <form class="py-4" (ngSubmit)="onSubmit()">
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">RUT</legend>
+        <input
+          class="input w-full"
+          [class.input-error]="fieldErrors()['rut']"
+          type="text"
+          placeholder="12345678-9"
+          name="rut"
+          maxlength="12"
+          autocomplete="off"
+          [ngModel]="formData().rut"
+          (ngModelChange)="onRutChange($event)"
+          (blur)="onRutBlur()" />
+        @if (fieldErrors()['rut']) {
+          <p class="text-error text-xs">{{ fieldErrors()['rut'] }}</p>
+        }
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Nombre</legend>
+        <input
+          class="input w-full"
+          [class.input-error]="fieldErrors()['firstName']"
+          type="text"
+          name="first_name"
+          maxlength="100"
+          autocomplete="given-name"
+          [ngModel]="formData().firstName"
+          (ngModelChange)="onNameChange('firstName', $event)" />
+        @if (fieldErrors()['firstName']) {
+          <p class="text-error text-xs">{{ fieldErrors()['firstName'] }}</p>
+        }
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Apellido paterno</legend>
+        <input
+          class="input w-full"
+          [class.input-error]="fieldErrors()['lastName']"
+          type="text"
+          name="last_name"
+          maxlength="100"
+          autocomplete="family-name"
+          [ngModel]="formData().lastName"
+          (ngModelChange)="onNameChange('lastName', $event)" />
+        @if (fieldErrors()['lastName']) {
+          <p class="text-error text-xs">{{ fieldErrors()['lastName'] }}</p>
+        }
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Apellido materno (opcional)</legend>
+        <input
+          class="input w-full"
+          type="text"
+          name="maternal_last_name"
+          maxlength="100"
+          autocomplete="off"
+          [ngModel]="formData().maternalLastName"
+          (ngModelChange)="onNameChange('maternalLastName', $event)" />
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Estatus sindical</legend>
+        <select
+          class="select w-full"
+          [class.select-error]="fieldErrors()['unionStatus']"
+          name="union_status"
+          [ngModel]="formData().unionStatusId"
+          (ngModelChange)="onUnionStatusChange($event)">
+          <option [value]="0" disabled>Selecciona un estatus</option>
+          @for (status of unionStatuses(); track status.id_union_status) {
+            <option [value]="status.id_union_status">{{ status.name }} ({{ status.days }} días)</option>
+          }
+        </select>
+        @if (fieldErrors()['unionStatus']) {
+          <p class="text-error text-xs">{{ fieldErrors()['unionStatus'] }}</p>
+        }
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Área</legend>
+        <select
+          class="select w-full"
+          name="area"
+          [ngModel]="areaId()"
+          (ngModelChange)="onAreaChange($event)">
+          <option [value]="0">Todas las áreas</option>
+          @for (area of areas(); track area.id_area) {
+            <option [value]="area.id_area">{{ area.name }}</option>
+          }
+        </select>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="fieldset-legend">Lugares de trabajo</legend>
+        <div class="grid grid-cols-1 gap-1 max-h-48 overflow-y-auto">
+          @for (workPlace of workPlaces(); track workPlace.id_work_place) {
+            <label class="label cursor-pointer justify-start gap-2">
+              <input
+                type="checkbox"
+                class="checkbox checkbox-primary"
+                [checked]="isWorkPlaceSelected(workPlace.id_work_place)"
+                (change)="toggleWorkPlace(workPlace.id_work_place)" />
+              <span class="label-text">{{ workPlace.name }}</span>
+              <span class="text-xs opacity-60">{{ workPlace.area.name }}</span>
+            </label>
+          } @empty {
+            <span class="text-xs opacity-60">No hay lugares de trabajo disponibles.</span>
+          }
+        </div>
+      </fieldset>
+
+      @if (serverError()) {
+        <app-message-error-component [errorMessage]="serverError()" />
+      }
+
+      <div class="modal-action">
+        <app-button-component icon="cancel" textBtn="Cancelar" (clicked)="onClose()" />
+        <app-button-component
+          [icon]="model() ? 'save' : 'create'"
+          [textBtn]="isSaving() ? 'Guardando…' : (model() ? 'Guardar' : 'Crear')"
+          [disabled]="isSaving()"
+          (clicked)="onSubmit()" />
+      </div>
+    </form>
+  </div>
+  <div class="modal-backdrop" (click)="onClose()"></div>
+</div>
