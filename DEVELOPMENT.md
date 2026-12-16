@@ -37,10 +37,13 @@
 
 - Importación de colaboradores desde Excel.
 - Filtro del listado de colaboradores por área (requiere `area_id` en la API).
-- Auditoría en el front, dashboard y deploy.
-- Instalar agent-baseline en este proyecto.
+- Mejorar los selects para catálogos de más de 100 elementos (búsqueda remota).
+- Deploy del SSR en Vercel (`API_URL` y `NG_ALLOWED_HOSTS`).
+- Borrar `ymca_permisos_angular_legacy` cuando el deploy SSR esté estable.
+- Auditoría en el front y dashboard.
 
 ## Estado
 
-- [ ] ...
-- **Siguiente paso:** ...
+- [x] SSR con BFF `/ssr-api`, features `areas` y `work-places` separadas y CRUD completo.
+- [x] agent-baseline 0.8.3; build OK y 111/111 tests.
+- **Siguiente paso:** Deploy del SSR en Vercel.
