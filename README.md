@@ -1,59 +1,59 @@
-# YmcaPermisosAngularSpike
+# YMCA Permisos App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.4.
+SPA en Angular 22 para la gestión de permisos de YMCA. Consume la API de `ymca_permisos_python` (FastAPI + PostgreSQL).
 
-## Development server
+## Stack
 
-To start a local development server, run:
+- Angular 22 (standalone, signals, zoneless)
+- Tailwind CSS 4 + DaisyUI 5
+- pnpm 12
+- Vitest para tests unitarios
 
-```bash
-ng serve
+## Requisitos
+
+- Node.js compatible con Angular 22
+- pnpm 12 (`corepack enable` si hace falta)
+- La API de `ymca_permisos_python` corriendo en `http://localhost:8000`
+
+## Instalación
+
+```sh
+pnpm install
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Desarrollo
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```sh
+pnpm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Abre `http://localhost:4200/`. La URL de la API se configura en `src/environments/environment.ts` (`apiUrl`).
 
-```bash
-ng generate --help
+## Build
+
+```sh
+pnpm build
 ```
 
-## Building
+Los artefactos quedan en `dist/`.
 
-To build the project run:
+## Tests
 
-```bash
-ng build
+```sh
+pnpm ng test --watch=false   # una corrida
+pnpm test                   # modo watch
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Estructura
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```text
+src/app/
+  core/       servicios, guards e interceptor de la API
+  shared/     componentes y modelos reutilizables
+  features/   auth, user-roles, collaborators
+  layouts/    auth-layout y main-layout con sus navbars/sidebar
 ```
 
-## Running end-to-end tests
+## Sesión
 
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+El login con Google deja la sesión en una cookie HttpOnly; el cliente nunca maneja tokens. Los métodos mutantes envían el header CSRF de doble envío (`X-CSRF-Token`).

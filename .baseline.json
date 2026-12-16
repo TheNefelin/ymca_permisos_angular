@@ -1,0 +1,40 @@
+{
+    "schemaVersion":  1,
+    "baselineVersion":  "0.8.3",
+    "mode":  "local",
+    "installedAt":  "2026-12-16T19:09:13.3609448-03:00",
+    "skills":  [
+                   "memoria",
+                   "angular",
+                   "ui-ux-mockup",
+                   "aws"
+               ],
+    "targets":  [
+                    "none"
+                ],
+    "targetFileCreated":  false,
+    "targetPermissionsAdded":  false,
+    "targetFiles":  [
+
+                    ],
+    "files":  {
+                  ".baseline/AGENTS.md":  "4AC0D86833DFA0564EC7D8B67F485AB6EF1418EB4980F01A4E03D7C1E4053C74",
+                  ".baseline/skills/angular/references/auth.md":  "D58CF238CDC05145D90273FDFE9BBA5C7D016B838DB7720B76E6720C44941AE9",
+                  ".baseline/skills/angular/references/componentes-select.md":  "15D3BA03916B371D71859EF690057E66902420AC8CF6988949058EC164CA4F07",
+                  ".baseline/skills/angular/references/crud-page.md":  "7B5F68803B1C18253D9E39442B4E919455AF86486AC73B0B38E1080571520006",
+                  ".baseline/skills/angular/references/ejemplo-referencia.md":  "A702E933C3AC9AD7626613C08679F6E1049C0E1A00C82A8E21AEAA478DD9FB64",
+                  ".baseline/skills/angular/references/feedback.md":  "C0B6277D19D12CB5A61359340136BB51A144E0C8536D70A7AED98F78E206E7F4",
+                  ".baseline/skills/angular/references/filtro-catalogo.md":  "8255A1E249002334E5D22152F5D5F89984D7DFB360BF0939EF2D9CA04135A528",
+                  ".baseline/skills/angular/references/ssr.md":  "33FFB92B3BA67966D2C6FE8F9FD16CD348975DF13486D6A5731FFE20AD501A40",
+                  ".baseline/skills/angular/SKILL.md":  "249336DE77CCFBC18B285F98E5C880C735939E2A2C69CC115006804A95E3D5E7",
+                  ".baseline/skills/aws/references/amplify.md":  "4BCFD49606FD61EE6EEB0566C5AA28832B4BF3C482FECE144EFED1B41C1E98F6",
+                  ".baseline/skills/aws/references/arquitectura-seguridad.md":  "399926103DFA0D6494C80053C29CF01887FCC086AB1A443E08314675BF9E7E1D",
+                  ".baseline/skills/aws/references/costos.md":  "7C059AE88B673B0A6206A636835691AC73540C110EFFE4A51BFAD5DF64658F30",
+                  ".baseline/skills/aws/references/free-tier.md":  "3C36E9726ABDF81F111FD64F4DC66E20BD697B7F6AC2238BF4221E2962C5A1B0",
+                  ".baseline/skills/aws/SKILL.md":  "BD33A423D7D98C598914BE41C8E1AEC9D7A2CC5DBFDB8EFBE7EE830E8455D861",
+                  ".baseline/skills/memoria/SKILL.md":  "929E9B06B577A7CF71021C0EED501EBF35627BAE11DDB5E9A9EE946FF8D4D1D4",
+                  ".baseline/skills/ui-ux-mockup/references/movimiento-medios.md":  "F5FFC1CEE73A35FCAB44095993E7EC4019B3B8B349CD690DAB3E7DF500CB650A",
+                  ".baseline/skills/ui-ux-mockup/SKILL.md":  "700B6B771645EF3682CEC5D68BDF5E01FD33E61563FDAF273349C02115EE84FA",
+                  ".baseline/VERSION":  "780363B8EF02FF7E83EB72709F6396B09DEC21A26403BB44F58EA8D6757FE33D"
+              }
+}
