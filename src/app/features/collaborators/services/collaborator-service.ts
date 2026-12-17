@@ -9,18 +9,31 @@ import { API_ENDPOINTS } from '@shared/constants/routes-constant';
 export class CollaboratorService {
   private readonly apiService = inject(ApiService);
 
-  private endpoint(page: number, limit: number, search = ''): string {
+  private endpoint(
+    page: number, limit: number, search = '',
+    areaId: number | null = null, workPlaceId: number | null = null,
+  ): string {
     let endpoint = `${API_ENDPOINTS.COLLABORATORS}?page=${page}&limit=${limit}`;
     if (search) endpoint += `&search=${encodeURIComponent(search)}`;
+    if (areaId) endpoint += `&area_id=${areaId}`;
+    if (workPlaceId) endpoint += `&work_place_id=${workPlaceId}`;
     return endpoint;
   }
 
-  getAllUrl(page = 1, limit = 100, search = ''): string {
-    return this.apiService.url(this.endpoint(page, limit, search));
+  getAllUrl(
+    page = 1, limit = 100, search = '',
+    areaId: number | null = null, workPlaceId: number | null = null,
+  ): string {
+    return this.apiService.url(this.endpoint(page, limit, search, areaId, workPlaceId));
   }
 
-  getAll(page = 1, limit = 100, search = ''): Observable<PaginationResponse<Collaborator>> {
-    return this.apiService.get<PaginationResponse<Collaborator>>(this.endpoint(page, limit, search));
+  getAll(
+    page = 1, limit = 100, search = '',
+    areaId: number | null = null, workPlaceId: number | null = null,
+  ): Observable<PaginationResponse<Collaborator>> {
+    return this.apiService.get<PaginationResponse<Collaborator>>(
+      this.endpoint(page, limit, search, areaId, workPlaceId),
+    );
   }
 
   getById(id: number): Observable<Collaborator> {

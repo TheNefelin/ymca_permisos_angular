@@ -12,6 +12,16 @@
     <app-input-limit-component
       [limit]="pagination.limit()"
       (limitChange)="onLimitChange($event)" />
+    <app-select-search-component
+      placeholder="Seleccione un área"
+      [items]="areaItems()"
+      [selectedId]="selectedAreaId() ?? undefined"
+      (selectedItem)="onAreaSelect($event)" />
+    <app-select-search-component
+      placeholder="Seleccione un lugar"
+      [items]="workPlaceItems()"
+      [selectedId]="selectedWorkPlaceId() ?? undefined"
+      (selectedItem)="onWorkPlaceSelect($event)" />
   </div>
 
   <!-- Errores -->

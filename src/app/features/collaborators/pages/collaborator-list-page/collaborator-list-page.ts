@@ -16,13 +16,15 @@ import { LoadingComponent } from '@shared/components/loading-component/loading-c
 import { PaginationComponent } from '@shared/components/pagination-component/pagination-component';
 import { InputLimitComponent } from '@shared/components/input-limit-component/input-limit-component';
 import { InputSearchComponent } from '@shared/components/input-search-component/input-search-component';
+import { SelectSearchComponent } from '@shared/components/select-search-component/select-search-component';
+import { SelectItemModel } from '@shared/models/select-item-model';
 import { ButtonComponent } from '@shared/components/button-component/button-component';
 import { MessageErrorComponent } from '@shared/components/message-error-component/message-error-component';
 
 @Component({
   imports: [
     LoadingComponent, PaginationComponent, InputLimitComponent, InputSearchComponent,
-    ButtonComponent, MessageErrorComponent, CollaboratorFormComponent,
+    SelectSearchComponent, ButtonComponent, MessageErrorComponent, CollaboratorFormComponent,
   ],
   selector: 'app-collaborator-list-page',
   templateUrl: './collaborator-list-page.html',
@@ -38,11 +40,18 @@ export class CollaboratorListPage {
   //-- STATES ---------------------------------------------------------------
   protected readonly pagination = new PaginationState();
   protected readonly selectedAreaId = signal<number | null>(null);
+  protected readonly selectedWorkPlaceId = signal<number | null>(null);
 
   // FETCH-SERVICES-STATES --------------------------------------------------
   protected readonly collaboratorPaginationListRX = rxResource({
-    params: () => this.pagination.payload(),
-    stream: ({ params }) => this.collaboratorService.getAll(params.page, params.limit, params.search),
+    params: () => ({
+      ...this.pagination.payload(),
+      areaId: this.selectedAreaId(),
+      workPlaceId: this.selectedWorkPlaceId(),
+    }),
+    stream: ({ params }) => this.collaboratorService.getAll(
+      params.page, params.limit, params.search, params.areaId, params.workPlaceId,
+    ),
   });
 
   protected readonly unionStatusCatalogRX = rxResource({
@@ -77,6 +86,15 @@ export class CollaboratorListPage {
   protected readonly unionStatuses = computed<UnionStatus[]>(() => this.unionStatusCatalogRX.value() ?? []);
   protected readonly areas = computed<Area[]>(() => this.areaCatalogRX.value()?.items ?? []);
   protected readonly workPlaces = computed<WorkPlace[]>(() => this.workPlaceCatalogRX.value()?.items ?? []);
+  protected readonly areaItems = computed<SelectItemModel[]>(() =>
+    this.areas().map((area) => ({ id: area.id_area, label: area.name })),
+  );
+  protected readonly workPlaceItems = computed<SelectItemModel[]>(() =>
+    this.workPlaces().map((workPlace) => ({
+      id: workPlace.id_work_place,
+      label: workPlace.name,
+    })),
+  );
 
   //-- HANDLERS --------------------------------------------------------------
   protected onSearchChange(search: string): void {
@@ -91,6 +109,17 @@ export class CollaboratorListPage {
 
   protected onAreaChange(areaId: number | null): void {
     this.selectedAreaId.set(areaId);
+  }
+
+  protected onAreaSelect(item: SelectItemModel | null): void {
+    this.selectedAreaId.set(item?.id ?? null);
+    this.selectedWorkPlaceId.set(null);
+    this.pagination.currentPage.set(1);
+  }
+
+  protected onWorkPlaceSelect(item: SelectItemModel | null): void {
+    this.selectedWorkPlaceId.set(item?.id ?? null);
+    this.pagination.currentPage.set(1);
   }
 
   protected onRefresh(): void {
@@ -114,6 +143,7 @@ export class CollaboratorListPage {
     this.collaborators.selectedItem.set(null);
     this.collaborators.mutationError.set(null);
     this.selectedAreaId.set(null);
+    this.selectedWorkPlaceId.set(null);
   }
 
   protected onSubmit(event: { id: number; data: CollaboratorRequest }): void {
