@@ -1,9 +1,11 @@
-import { Component, input, linkedSignal, output, signal } from '@angular/core';
+import { Component, computed, input, linkedSignal, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Area } from '@features/areas/models/area-models';
 import { WorkPlace, WorkPlaceRequest } from '@features/work-places/models/work-place-models';
 import { ButtonComponent } from '@shared/components/button-component/button-component';
 import { MessageErrorComponent } from '@shared/components/message-error-component/message-error-component';
+import { SelectSearchComponent } from '@shared/components/select-search-component/select-search-component';
+import { SelectItemModel } from '@shared/models/select-item-model';
 
 interface WorkPlaceFormValue {
   areaId: number;
@@ -20,7 +22,7 @@ const EMPTY_FORM: WorkPlaceFormValue = {
 };
 
 @Component({
-  imports: [FormsModule, ButtonComponent, MessageErrorComponent],
+  imports: [FormsModule, ButtonComponent, MessageErrorComponent, SelectSearchComponent],
   selector: 'app-work-place-form-component',
   templateUrl: './work-place-form-component.html',
 })
@@ -47,14 +49,18 @@ export class WorkPlaceFormComponent {
   });
   protected readonly fieldErrors = signal<Record<string, string>>({});
 
+  protected readonly areaItems = computed<SelectItemModel[]>(() =>
+    this.areas().map((area) => ({ id: area.id_area, label: area.name })),
+  );
+
   //-- HANDLERS --------------------------------------------------------------
   protected onFieldChange(field: keyof WorkPlaceFormValue, value: string | number): void {
     this.formData.update((form) => ({ ...form, [field]: value }));
     this.clearError(field);
   }
 
-  protected onAreaChange(value: string): void {
-    this.onFieldChange('areaId', Number(value));
+  protected onAreaSelect(item: SelectItemModel | null): void {
+    this.onFieldChange('areaId', item?.id ?? 0);
   }
 
   protected onSubmit(): void {

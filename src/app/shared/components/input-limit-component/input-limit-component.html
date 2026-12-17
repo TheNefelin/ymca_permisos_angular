@@ -1,0 +1,10 @@
+<input
+  id="page-limit"
+  type="number"
+  class="input input-accent validator"
+  placeholder="10 (cantidad de items)"
+  inputmode="numeric"
+  [attr.min]="min()"
+  [attr.max]="max()"
+  [value]="limit() ?? ''"
+  (input)="onLimitInput($event)" />

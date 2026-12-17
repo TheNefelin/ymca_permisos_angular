@@ -5,17 +5,11 @@
     <form class="py-4" (ngSubmit)="onSubmit()">
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Área</legend>
-        <select
-          class="select w-full"
-          [class.select-error]="fieldErrors()['areaId']"
-          name="area_id"
-          [ngModel]="formData().areaId"
-          (ngModelChange)="onAreaChange($event)">
-          <option [value]="0" disabled>Selecciona un área</option>
-          @for (area of areas(); track area.id_area) {
-            <option [value]="area.id_area">{{ area.name }}</option>
-          }
-        </select>
+        <app-select-search-component
+          placeholder="Selecciona un área"
+          [items]="areaItems()"
+          [selectedId]="formData().areaId || undefined"
+          (selectedItem)="onAreaSelect($event)" />
         @if (fieldErrors()['areaId']) {
           <p class="text-error text-xs">{{ fieldErrors()['areaId'] }}</p>
         }

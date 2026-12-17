@@ -15,13 +15,17 @@ import { IsEnabledComponent } from '@shared/components/is-enabled-component/is-e
 import { LoadingComponent } from '@shared/components/loading-component/loading-component';
 import { MessageErrorComponent } from '@shared/components/message-error-component/message-error-component';
 import { PaginationComponent } from '@shared/components/pagination-component/pagination-component';
-import { PaginationFilterComponent } from '@shared/components/pagination-filter-component/pagination-filter-component';
+import { InputLimitComponent } from '@shared/components/input-limit-component/input-limit-component';
+import { InputSearchComponent } from '@shared/components/input-search-component/input-search-component';
+import { SelectSearchComponent } from '@shared/components/select-search-component/select-search-component';
+import { SelectItemModel } from '@shared/models/select-item-model';
 
 @Component({
   imports: [
     IsEnabledComponent, LoadingComponent, MessageErrorComponent,
-    PaginationComponent, PaginationFilterComponent, ButtonComponent, WorkPlaceFormComponent,
-  ],
+    PaginationComponent, InputLimitComponent, InputSearchComponent, ButtonComponent, WorkPlaceFormComponent,
+    SelectSearchComponent
+],
   selector: 'app-work-place-list-page',
   templateUrl: './work-place-list-page.html',
 })
@@ -50,6 +54,9 @@ export class WorkPlaceListPage {
   });
 
   protected readonly areas = computed<Area[]>(() => this.areaCatalogRX.value()?.items ?? []);
+  protected readonly areaItems = computed<SelectItemModel[]>(() =>
+    this.areas().map((area) => ({ id: area.id_area, label: area.name })),
+  );
   protected readonly workPlaces = {
     dataList: computed<WorkPlace[]>(() => this.workPlacePaginationListRX.value()?.items ?? []),
     total: computed<number>(() => this.workPlacePaginationListRX.value()?.total ?? 0),
@@ -65,12 +72,18 @@ export class WorkPlaceListPage {
   };
 
   //-- HANDLERS --------------------------------------------------------------
-  protected onFilterChange(filter: { search: string; limit: number }): void {
-    this.pagination.onFilterChange(filter);
+  protected onSearchChange(search: string): void {
+    this.pagination.search.set(search);
+    this.pagination.currentPage.set(1);
   }
 
-  protected onAreaChange(value: string): void {
-    this.selectedAreaId.set(Number(value) || null);
+  protected onLimitChange(limit: number | null): void {
+    this.pagination.limit.set(limit ?? 10);
+    this.pagination.currentPage.set(1);
+  }
+
+  protected onAreaSelect(item: SelectItemModel | null): void {
+    this.selectedAreaId.set(item?.id ?? null);
     this.pagination.currentPage.set(1);
   }
 

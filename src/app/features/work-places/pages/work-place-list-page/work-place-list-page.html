@@ -4,18 +4,25 @@
     <span class="font-bold text-2xl px-2">Lugares de trabajo</span>
   </section>
 
-  <!-- Filtros -->
-  <app-pagination-filter-component
-    (filterChange)="onFilterChange($event)" />
+  <section class="flex gap-2 bg-base-200 shadow-md p-4">
+    <app-select-search-component
+      placeholder="Selecciona un área"
+      [items]="areaItems()"
+      [selectedId]="selectedAreaId() ?? undefined"
+      (selectedItem)="onAreaSelect($event)" />
 
-  <div class="flex items-center gap-2 bg-base-200 shadow-md p-2">
-    <span class="text-xs opacity-60 tracking-wide">Área</span>
-    <select class="select select-sm select-accent" (change)="onAreaChange($any($event.target).value)">
-      <option value="0">Todas las áreas</option>
-      @for (area of areas(); track area.id_area) {
-        <option [value]="area.id_area">{{ area.name }}</option>
-      }
-    </select>
+      <app-input-search-component/>
+      <app-input-limit-component/>
+  </section>
+
+  <!-- Filtros -->
+  <div class="bg-base-200 border-base-300 shadow-md p-2 flex flex-wrap items-center gap-2 w-full">
+    <app-input-search-component
+      [value]="pagination.search()"
+      (searchChange)="onSearchChange($event)" />
+    <app-input-limit-component
+      [limit]="pagination.limit()"
+      (limitChange)="onLimitChange($event)" />
   </div>
 
   <!-- Errores -->

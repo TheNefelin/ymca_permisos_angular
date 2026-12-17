@@ -5,8 +5,14 @@
   </section>
   
   <!-- Filtros -->
-  <app-pagination-filter-component
-    (filterChange)="onFilterChange($event)" />
+  <div class="bg-base-200 border-base-300 shadow-md p-2 flex flex-wrap items-center gap-2 w-full">
+    <app-input-search-component
+      [value]="pagination.search()"
+      (searchChange)="onSearchChange($event)" />
+    <app-input-limit-component
+      [limit]="pagination.limit()"
+      (limitChange)="onLimitChange($event)" />
+  </div>
   
   <!-- Errores -->
   @if (userRole.listErrorMessage()) {

@@ -1,0 +1,79 @@
+@if (isLoading()) {
+  <app-loading-component />
+} @else {
+  <div class="dropdown w-full" [class.dropdown-open]="isOpen()">
+    <div class="input input-accent flex w-full items-center gap-2">
+      <svg
+        class="h-4 w-4 shrink-0 text-base-content/50"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
+      </svg>
+
+      <input
+        #searchInput
+        type="text"
+        class="grow"
+        role="combobox"
+        autocomplete="off"
+        [disabled]="disabled()"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="listId"
+        [attr.aria-activedescendant]="activeId()"
+        [value]="displayValue()"
+        [placeholder]="placeholder()"
+        (input)="onSearch($any($event.target).value)"
+        (focus)="onFocus()"
+        (keydown)="onKeydown($event)" />
+
+      @if (selected()) {
+        <button
+          type="button"
+          class="btn btn-xs btn-circle btn-ghost"
+          [disabled]="disabled()"
+          aria-label="Limpiar selección"
+          (click)="clear()">✕</button>
+      }
+    </div>
+
+    @if (isOpen()) {
+      <ul
+        [id]="listId"
+        role="listbox"
+        class="dropdown-content menu z-50 mt-1 max-h-60 w-full flex-nowrap overflow-y-auto rounded-box border border-base-300 bg-base-100 p-0 shadow-lg">
+        @for (item of filtered(); track item.id; let i = $index) {
+          <li>
+            <button
+              type="button"
+              role="option"
+              [id]="optionId(item.id)"
+              [attr.aria-selected]="item.id === selectedId()"
+              [class.bg-base-300]="i === activeIndex()"
+              (click)="select(item)">
+              <span>
+                @for (part of highlightParts(item.label); track $index) {
+                  <span [class]="part.marked ? 'rounded bg-primary/20 font-semibold text-primary' : ''">{{ part.text }}</span>
+                }
+              </span>
+              @if (item.hint) {
+                <span class="text-xs opacity-60">{{ item.hint }}</span>
+              }
+            </button>
+          </li>
+        } @empty {
+          <li>
+            <span class="pointer-events-none justify-center py-3 text-sm text-base-content/50">
+              Sin resultados para "{{ search() }}"
+            </span>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+}

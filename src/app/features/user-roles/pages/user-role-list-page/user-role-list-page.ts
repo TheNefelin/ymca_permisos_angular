@@ -13,12 +13,13 @@ import { IsEnabledComponent } from '@shared/components/is-enabled-component/is-e
 import { PaginationComponent } from '@shared/components/pagination-component/pagination-component';
 import { ToastService } from '@core/services/toast-service';
 import { ConfirmService } from '@core/services/confirm-service';
-import { PaginationFilterComponent } from '@shared/components/pagination-filter-component/pagination-filter-component';
+import { InputLimitComponent } from '@shared/components/input-limit-component/input-limit-component';
+import { InputSearchComponent } from '@shared/components/input-search-component/input-search-component';
 import { MessageErrorComponent } from '@shared/components/message-error-component/message-error-component';
 import { USER_ROLE } from '@shared/constants/routes-constant';
 
 @Component({
-  imports: [DatePipe, LoadingComponent, UserRoleFormComponent, ButtonComponent, IsEnabledComponent, PaginationComponent, PaginationFilterComponent, MessageErrorComponent],
+  imports: [DatePipe, LoadingComponent, UserRoleFormComponent, ButtonComponent, IsEnabledComponent, PaginationComponent, InputLimitComponent, InputSearchComponent, MessageErrorComponent],
   selector: 'app-user-role-list-page',
   templateUrl: './user-role-list-page.html',
 })
@@ -69,8 +70,14 @@ export class UserRoleListPage {
     this.userRole.mutationError.set(null);
   }
 
-  protected onFilterChange(filter: { search: string; limit: number }): void {
-    this.pagination.onFilterChange(filter);
+  protected onSearchChange(search: string): void {
+    this.pagination.search.set(search);
+    this.pagination.currentPage.set(1);
+  }
+
+  protected onLimitChange(limit: number | null): void {
+    this.pagination.limit.set(limit ?? 10);
+    this.pagination.currentPage.set(1);
   }
 
   protected onRefresh(): void {

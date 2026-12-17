@@ -12,14 +12,15 @@ import { UserRoleService } from '@features/user-roles/services/user-role-service
 import { PaginationState } from '@shared/base/pagination-state';
 import { LoadingComponent } from '@shared/components/loading-component/loading-component';
 import { PaginationComponent } from '@shared/components/pagination-component/pagination-component';
-import { PaginationFilterComponent } from '@shared/components/pagination-filter-component/pagination-filter-component';
+import { InputLimitComponent } from '@shared/components/input-limit-component/input-limit-component';
+import { InputSearchComponent } from '@shared/components/input-search-component/input-search-component';
 import { IsEnabledComponent } from '@shared/components/is-enabled-component/is-enabled-component';
 import { ButtonComponent } from '@shared/components/button-component/button-component';
 import { MessageErrorComponent } from '@shared/components/message-error-component/message-error-component';
 
 @Component({
   imports: [
-    LoadingComponent, PaginationComponent, PaginationFilterComponent,
+    LoadingComponent, PaginationComponent, InputLimitComponent, InputSearchComponent,
     IsEnabledComponent, ButtonComponent, MessageErrorComponent, UserFormComponent,
   ],
   selector: 'app-user-list-page',
@@ -63,8 +64,14 @@ export class UserListPage {
   protected readonly roles = computed<UserRole[]>(() => this.userRoleCatalogRX.value()?.items ?? []);
 
   //-- HANDLERS --------------------------------------------------------------
-  protected onFilterChange(filter: { search: string; limit: number }): void {
-    this.pagination.onFilterChange(filter);
+  protected onSearchChange(search: string): void {
+    this.pagination.search.set(search);
+    this.pagination.currentPage.set(1);
+  }
+
+  protected onLimitChange(limit: number | null): void {
+    this.pagination.limit.set(limit ?? 10);
+    this.pagination.currentPage.set(1);
   }
 
   protected onRefresh(): void {

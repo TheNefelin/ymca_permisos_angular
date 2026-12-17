@@ -13,12 +13,13 @@ import { IsEnabledComponent } from '@shared/components/is-enabled-component/is-e
 import { LoadingComponent } from '@shared/components/loading-component/loading-component';
 import { MessageErrorComponent } from '@shared/components/message-error-component/message-error-component';
 import { PaginationComponent } from '@shared/components/pagination-component/pagination-component';
-import { PaginationFilterComponent } from '@shared/components/pagination-filter-component/pagination-filter-component';
+import { InputLimitComponent } from '@shared/components/input-limit-component/input-limit-component';
+import { InputSearchComponent } from '@shared/components/input-search-component/input-search-component';
 
 @Component({
   imports: [
     AreaFormComponent, ButtonComponent, IsEnabledComponent,
-    LoadingComponent, MessageErrorComponent, PaginationComponent, PaginationFilterComponent,
+    LoadingComponent, MessageErrorComponent, PaginationComponent, InputLimitComponent, InputSearchComponent,
   ],
   selector: 'app-area-list-page',
   templateUrl: './area-list-page.html',
@@ -52,8 +53,14 @@ export class AreaListPage {
   };
 
   //-- HANDLERS --------------------------------------------------------------
-  protected onFilterChange(filter: { search: string; limit: number }): void {
-    this.pagination.onFilterChange(filter);
+  protected onSearchChange(search: string): void {
+    this.pagination.search.set(search);
+    this.pagination.currentPage.set(1);
+  }
+
+  protected onLimitChange(limit: number | null): void {
+    this.pagination.limit.set(limit ?? 10);
+    this.pagination.currentPage.set(1);
   }
 
   protected onRefresh(): void {
