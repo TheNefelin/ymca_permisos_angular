@@ -18,6 +18,8 @@ const user: User = {
   },
   collaborator: null,
   has_google_identity: false,
+  created_at: '2026-01-01T00:00:00',
+  updated_at: '2026-01-01T00:00:00',
 };
 
 describe('UserService', () => {

@@ -14,6 +14,8 @@ export interface User {
   user_role: UserRole;
   collaborator: UserCollaborator | null;
   has_google_identity: boolean;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface UserUpdateRequest {

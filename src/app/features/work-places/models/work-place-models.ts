@@ -7,6 +7,8 @@ export interface WorkPlace {
   address: string;
   is_enabled: boolean;
   area: Area;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface WorkPlaceRequest {

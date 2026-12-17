@@ -1,10 +1,5 @@
 import { WorkPlace } from '@features/work-places/models/work-place-models';
-
-export interface UnionStatus {
-  id_union_status: number;
-  name: string;
-  days: number;
-}
+import { UnionStatus } from '@features/union-statuses/models/union-status-models';
 
 export interface Collaborator {
   id_collaborator: number;
@@ -14,6 +9,8 @@ export interface Collaborator {
   maternal_last_name: string | null;
   union_status: UnionStatus;
   work_places: WorkPlace[];
+  created_at: string;
+  updated_at: string;
 }
 
 export interface CollaboratorRequest {

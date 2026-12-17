@@ -1,6 +1,7 @@
 import { Component, input, linkedSignal, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Collaborator, CollaboratorRequest, UnionStatus } from '@features/collaborators/models/collaborator-models';
+import { Collaborator, CollaboratorRequest } from '@features/collaborators/models/collaborator-models';
+import { UnionStatus } from '@features/union-statuses/models/union-status-models';
 import { Area } from '@features/areas/models/area-models';
 import { WorkPlace } from '@features/work-places/models/work-place-models';
 import { ButtonComponent } from '@shared/components/button-component/button-component';

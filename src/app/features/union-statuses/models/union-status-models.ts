@@ -3,6 +3,8 @@ export interface UnionStatus {
   name: string;
   days: number;
   is_enabled: boolean;
+  created_at: string;
+  updated_at: string;
 }
 
 export interface UnionStatusRequest {

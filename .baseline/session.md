@@ -5,7 +5,7 @@
 
 ## Tarea activa
 
-Ninguna abierta: deploy SSR en Vercel funcionando. Próxima: definir el módulo de Permisos.
+Ninguna abierta. Próxima: definir el módulo de Permisos.
 
 ## Último avance comprobado
 
@@ -13,12 +13,14 @@ Ninguna abierta: deploy SSR en Vercel funcionando. Próxima: definir el módulo 
 - Login público con `RenderMode.Server`; panel autenticado con `Client`.
 - CRUD de áreas, lugares de trabajo, colaboradores, usuarios, roles y sindicatos.
 - `select-search`, `input-search` (debounce 300 ms) e `input-limit` compartidos; `pagination-filter` eliminado.
-- Filtros de colaboradores por área y lugar de trabajo.
+- Scope de colaboradores por rol: Admin ve todo; Director/Secretario solo sus lugares (ocultas las acciones de escritura).
+- Timestamps `created_at`/`updated_at` expuestos en los modelos; `UnionStatus` con una sola definición.
+- Paleta: `info` agregado y blanco de contenido unificado en `oklch(98% 0.01 240)`.
 - agent-baseline 0.8.3; build OK y 120/120 tests.
 
 ## Archivos tocados
 
-- `src/app/shared/**`, `src/app/features/**`, `src/app/layouts/**`, `DEVELOPMENT.md`
+- `src/app/shared/**`, `src/app/features/**`, `src/app/layouts/**`, `src/styles.css`, `DEVELOPMENT.md`
 
 ## Verificación (solo el resultado final)
 
@@ -32,5 +34,5 @@ Ninguna abierta: deploy SSR en Vercel funcionando. Próxima: definir el módulo 
 ## Siguiente paso
 
 1. Definir las reglas del módulo de Permisos (aprobador, transiciones, devolución de días, feriados).
-2. Scope de colaboradores por rol (Director/Secretario) y ocultar acciones de escritura.
-3. Importación de colaboradores desde Excel.
+2. Importación de colaboradores desde Excel.
+3. Búsqueda remota en selects; favicon y pulido del tema.

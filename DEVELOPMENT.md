@@ -34,6 +34,7 @@
 | 2026-12-16 | Aceptado | Login público (`/`) con `RenderMode.Server`; el resto queda en `Client` |
 | 2026-12-17 | Aceptado | `input-search` (debounce 300 ms) e `input-limit` reemplazan a `pagination-filter`; el filtro se arma en cada página |
 | 2026-12-17 | Aceptado | `select-search-component` compartido con búsqueda local; la búsqueda remota queda pendiente |
+| 2026-12-17 | Aceptado | Los modelos del front espejan `created_at`/`updated_at` de cada entidad (como Roles) |
 | 2026-12-16 | Aceptado | La CSR anterior queda como `ymca_permisos_angular_legacy` |
 
 ## Pendientes

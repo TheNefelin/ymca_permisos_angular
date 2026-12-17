@@ -1,7 +1,8 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '@core/services/api-service';
-import { Collaborator, CollaboratorRequest, UnionStatus } from '@features/collaborators/models/collaborator-models';
+import { Collaborator, CollaboratorRequest } from '@features/collaborators/models/collaborator-models';
+import { UnionStatus } from '@features/union-statuses/models/union-status-models';
 import { PaginationResponse } from '@shared/models/pagination-model';
 import { API_ENDPOINTS } from '@shared/constants/routes-constant';
 
