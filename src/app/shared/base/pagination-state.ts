@@ -22,10 +22,4 @@ export class PaginationState {
   prevPage(): void {
     if (this.currentPage() > 1) this.currentPage.update((page) => page - 1);
   }
-
-  onFilterChange(filter: { search: string; limit: number }): void {
-    this.search.set(filter.search);
-    this.limit.set(filter.limit);
-    this.currentPage.set(1);
-  }
 }
