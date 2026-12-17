@@ -54,6 +54,18 @@ export const routes: Routes = [
     ],
   },
   {
+    path: ROUTES.UNION_STATUSES,
+    component: MainLayout,
+    canActivate: [authGuard, roleGuard],
+    data: { roles: [USER_ROLE.ADMIN] },
+    children: [
+      {
+        path: "",
+        loadChildren: () => import("@features/union-statuses/union-statuses.routes").then((m) => m.routes),
+      },
+    ],
+  },
+  {
     path: ROUTES.USER_ROLES,
     component: MainLayout,
     canActivate: [authGuard, roleGuard],
