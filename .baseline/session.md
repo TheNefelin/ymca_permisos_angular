@@ -5,26 +5,25 @@
 
 ## Tarea activa
 
-Ninguna abierta: la migración a SSR está cerrada y commiteada. Sigue el deploy en Vercel.
+Ninguna abierta: deploy SSR en Vercel funcionando. Próxima: definir el módulo de Permisos.
 
 ## Último avance comprobado
 
-- App Angular SSR con BFF `/ssr-api`: proxy same-origin hacia FastAPI con reenvío de cookies.
-- `server/`: env, config lazy, headers hop-by-hop y proxy; `API_URL` y `NG_ALLOWED_HOSTS` en runtime.
-- `RenderMode.Client` para el panel autenticado.
-- Features `areas` y `work-places` separadas, con CRUD completo y tablas unificadas.
-- agent-baseline 0.8.3; favicon e imágenes restaurados.
-- Build OK y 111/111 tests.
+- SSR con BFF `/ssr-api` desplegado en Vercel; `NG_ALLOWED_HOSTS` incluye el dominio de producción.
+- Login público con `RenderMode.Server`; panel autenticado con `Client`.
+- CRUD de áreas, lugares de trabajo, colaboradores, usuarios, roles y sindicatos.
+- `select-search`, `input-search` (debounce 300 ms) e `input-limit` compartidos; `pagination-filter` eliminado.
+- Filtros de colaboradores por área y lugar de trabajo.
+- agent-baseline 0.8.3; build OK y 120/120 tests.
 
 ## Archivos tocados
 
-- `src/server.ts`, `src/server/**`, `src/environments/environment.ts`
-- `src/app/**`, `api/index.js`, `vercel.json`, `DEVELOPMENT.md`
+- `src/app/shared/**`, `src/app/features/**`, `src/app/layouts/**`, `DEVELOPMENT.md`
 
 ## Verificación (solo el resultado final)
 
 - `pnpm build` → OK.
-- `pnpm exec ng test --watch=false` → 111 passed.
+- `pnpm exec ng test --watch=false` → 120 passed.
 
 ## Bloqueos
 
@@ -32,6 +31,6 @@ Ninguna abierta: la migración a SSR está cerrada y commiteada. Sigue el deploy
 
 ## Siguiente paso
 
-1. Deploy SSR en Vercel con `API_URL` (con `/api`) y `NG_ALLOWED_HOSTS`.
-2. Borrar `ymca_permisos_angular_legacy` cuando el deploy esté estable.
-3. Importación de colaboradores desde Excel y filtro por área.
+1. Definir las reglas del módulo de Permisos (aprobador, transiciones, devolución de días, feriados).
+2. Scope de colaboradores por rol (Director/Secretario) y ocultar acciones de escritura.
+3. Importación de colaboradores desde Excel.

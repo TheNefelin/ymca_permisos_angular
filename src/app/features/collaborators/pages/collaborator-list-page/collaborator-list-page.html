@@ -15,12 +15,12 @@
     <app-select-search-component
       placeholder="Seleccione un área"
       [items]="areaItems()"
-      [selectedId]="selectedAreaId() ?? undefined"
+      [selectedId]="filterAreaId() ?? undefined"
       (selectedItem)="onAreaSelect($event)" />
     <app-select-search-component
       placeholder="Seleccione un lugar"
-      [items]="workPlaceItems()"
-      [selectedId]="selectedWorkPlaceId() ?? undefined"
+      [items]="workPlaceFilterItems()"
+      [selectedId]="filterWorkPlaceId() ?? undefined"
       (selectedItem)="onWorkPlaceSelect($event)" />
   </div>
 
@@ -38,7 +38,9 @@
     <div class="flex flex-wrap justify-between items-center gap-2 p-2">
       <div class="text-xs opacity-60 tracking-wide whitespace-nowrap">Colaboradores {{ collaborators.total() }}</div>
       <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
-        <app-button-component [icon]="'create'" textBtn="Nuevo Colaborador" (clicked)="onCreate()" class="whitespace-nowrap" />
+        @if (isAdmin()) {
+          <app-button-component [icon]="'create'" textBtn="Nuevo Colaborador" (clicked)="onCreate()" class="whitespace-nowrap" />
+        }
         <app-button-component [icon]="'refresh'" textBtn="Refrescar" (clicked)="onRefresh()" />
         <app-pagination-component
           [currentPage]="pagination.currentPage()"
@@ -61,7 +63,9 @@
               <th class="w-full">Nombre</th>
               <th>Sindicato</th>
               <th>Lugares de trabajo</th>
-              <th class="text-center">Acciones</th>
+              @if (isAdmin()) {
+                <th class="text-center">Acciones</th>
+              }
             </tr>
           </thead>
           <tbody>
@@ -87,16 +91,18 @@
                     }
                   </div>
                 </td>
-                <td class="py-1 whitespace-nowrap">
-                  <div class="flex gap-1 justify-end">
-                    <app-button-component (clicked)="onEdit(collaborator)" [icon]="'edit'" />
-                    <app-button-component (clicked)="onDelete(collaborator)" [icon]="'delete'" />
-                  </div>
-                </td>
+                @if (isAdmin()) {
+                  <td class="py-1 whitespace-nowrap">
+                    <div class="flex gap-1 justify-end">
+                      <app-button-component (clicked)="onEdit(collaborator)" [icon]="'edit'" />
+                      <app-button-component (clicked)="onDelete(collaborator)" [icon]="'delete'" />
+                    </div>
+                  </td>
+                }
               </tr>
             } @empty {
               <tr>
-                <td colspan="5" class="text-center opacity-60 py-6">No hay colaboradores registrados.</td>
+                <td [attr.colspan]="isAdmin() ? 5 : 4" class="text-center opacity-60 py-6">No hay colaboradores registrados.</td>
               </tr>
             }
           </tbody>
@@ -120,7 +126,7 @@
     [model]="collaborators.selectedItem()"
     [unionStatuses]="unionStatuses()"
     [areas]="areas()"
-    [areaId]="selectedAreaId()"
+    [areaId]="formAreaId()"
     [workPlaces]="workPlaces()"
     [isSaving]="collaborators.isSaving()"
     [serverError]="collaborators.mutationError()"

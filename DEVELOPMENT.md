@@ -32,20 +32,24 @@
 | 2026-12-16 | Aceptado | SSR con BFF `/ssr-api`; la URL de la API vive en runtime, no en el bundle |
 | 2026-12-16 | Aceptado | `RenderMode.Client` para el panel autenticado |
 | 2026-12-16 | Aceptado | Login público (`/`) con `RenderMode.Server`; el resto queda en `Client` |
+| 2026-12-17 | Aceptado | `input-search` (debounce 300 ms) e `input-limit` reemplazan a `pagination-filter`; el filtro se arma en cada página |
+| 2026-12-17 | Aceptado | `select-search-component` compartido con búsqueda local; la búsqueda remota queda pendiente |
 | 2026-12-16 | Aceptado | La CSR anterior queda como `ymca_permisos_angular_legacy` |
 
 ## Pendientes
 
 - Importación de colaboradores desde Excel.
-- Filtro del listado de colaboradores por área (requiere `area_id` en la API).
-- Mejorar los selects para catálogos de más de 100 elementos (búsqueda remota).
-- Borrar `ymca_permisos_angular_legacy` (el SSR ya está desplegado y estable en Vercel).
+- Búsqueda remota en selects para catálogos de más de 100 elementos.
+- Scope de colaboradores por rol (Director/Secretario) y ocultar acciones de escritura.
+- Módulo de Permisos y Mis permisos.
 - Auditoría en el front y dashboard.
+- Favicon en la pestaña (se sirve 200; causa sin confirmar).
 
 ## Estado
 
 - [x] SSR con BFF `/ssr-api`, features `areas` y `work-places` separadas y CRUD completo.
-- [x] agent-baseline 0.8.3; build OK y 111/111 tests.
-- [x] Deploy del SSR en Vercel (`API_URL` y `NG_ALLOWED_HOSTS`).
+- [x] agent-baseline 0.8.3; build OK y 120/120 tests.
+- [x] Deploy del SSR en Vercel (`API_URL` y `NG_ALLOWED_HOSTS`); `NG_ALLOWED_HOSTS` incluye el dominio de producción.
 - [x] `app.routes.server.ts`: login público con `RenderMode.Server`, panel con `Client`.
-- **Siguiente paso:** Borrar `ymca_permisos_angular_legacy`.
+- [x] CRUD de sindicatos y filtros de colaboradores por área/lugar con `select-search`.
+- **Siguiente paso:** Definir el módulo de Permisos.

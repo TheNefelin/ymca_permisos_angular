@@ -1,6 +1,6 @@
 # YMCA Permisos App
 
-SPA en Angular 22 para la gestión de permisos de YMCA. Consume la API de `ymca_permisos_python` (FastAPI + PostgreSQL).
+App SSR en Angular 22 (BFF `/ssr-api`) para la gestión de permisos de YMCA. Consume la API de `ymca_permisos_python` (FastAPI + PostgreSQL).
 
 ## Stack
 
@@ -8,6 +8,7 @@ SPA en Angular 22 para la gestión de permisos de YMCA. Consume la API de `ymca_
 - Tailwind CSS 4 + DaisyUI 5
 - pnpm 12
 - Vitest para tests unitarios
+- SSR con `@angular/ssr` (Express + proxy same-origin)
 
 ## Requisitos
 
@@ -27,7 +28,7 @@ pnpm install
 pnpm start
 ```
 
-Abre `http://localhost:4200/`. La URL de la API se configura en `src/environments/environment.ts` (`apiUrl`).
+Abre `http://localhost:4200/`. El cliente llama a `apiUrl` (relativo, `/ssr-api`) y el servidor SSR hace el proxy a la API.
 
 ## Build
 
@@ -40,19 +41,25 @@ Los artefactos quedan en `dist/`.
 ## Tests
 
 ```sh
-pnpm ng test --watch=false   # una corrida
-pnpm test                   # modo watch
+pnpm exec ng test --watch=false   # una corrida
+pnpm test                        # modo watch
 ```
 
 ## Estructura
 
 ```text
 src/app/
-  core/       servicios, guards e interceptor de la API
+  core/       servicios, guards e interceptores de la API
   shared/     componentes y modelos reutilizables
-  features/   auth, user-roles, collaborators
+  features/   auth, collaborators, areas, work-places, users, user-roles, union-statuses
   layouts/    auth-layout y main-layout con sus navbars/sidebar
+src/server/   proxy /ssr-api, entorno y hosts permitidos
 ```
+
+## Entorno (SSR)
+
+- `API_URL`: base de la API con su prefijo (`https://host/api`).
+- `NG_ALLOWED_HOSTS`: hosts permitidos, separados por coma (obligatorio).
 
 ## Sesión
 
