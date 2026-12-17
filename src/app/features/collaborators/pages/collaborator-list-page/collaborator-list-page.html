@@ -19,17 +19,20 @@
 
   <!-- Listado -->
   <div class="bg-base-100 rounded-box shadow-md min-w-0">
-    <div class="flex justify-between items-center px-2 pt-2">
-      <div class="text-xs opacity-60 tracking-wide">Colaboradores {{ collaborators.total() }}</div>
-      <div class="flex items-center gap-2">
-        <app-button-component [icon]="'create'" textBtn="Nuevo Colaborador" (clicked)="onCreate()" />
+    <div class="flex flex-wrap justify-between items-center gap-2 px-2 pt-2">
+      <div class="text-xs opacity-60 tracking-wide whitespace-nowrap">Colaboradores {{ collaborators.total() }}</div>
+      <div class="flex gap-2">
+        <app-button-component [icon]="'create'" textBtn="Nuevo Colaborador" (clicked)="onCreate()" class="whitespace-nowrap" />
         <app-button-component [icon]="'refresh'" textBtn="Refrescar" (clicked)="onRefresh()" />
-        <app-pagination-component
-          [currentPage]="pagination.currentPage()"
-          [totalPages]="collaborators.totalPages()"
-          (nextPage)="pagination.nextPage()"
-          (prevPage)="pagination.prevPage()" />
       </div>
+    </div>
+
+    <div class="flex justify-end p-2">
+      <app-pagination-component
+        [currentPage]="pagination.currentPage()"
+        [totalPages]="collaborators.totalPages()"
+        (nextPage)="pagination.nextPage()"
+        (prevPage)="pagination.prevPage()" />
     </div>
 
     @if (collaborators.isLoading()) {
