@@ -21,6 +21,7 @@ export const ROUTES = {
 export const API_ENDPOINTS = {
   CONFIG: 'config',
   AUTH: 'auth',
+  PERMISSIONS: 'permissions',
   COLLABORATORS: 'collaborators',
   WORK_PLACES: 'work-places',
   AREAS: 'areas',
@@ -45,7 +46,7 @@ const MENU_SEPARATOR: NavigateModel = { label: '', route: '', enabled: false, se
 
 export const NAVIGATE_MENU_ITEM: Record<string, NavigateModel[]> = {
   [USER_ROLE.ADMIN]: [
-    { label: 'Permisos', route: ROUTES.PERMISSIONS, enabled: false },
+    { label: 'Permisos', route: ROUTES.PERMISSIONS, enabled: true },
     { label: 'Colaboradores', route: ROUTES.COLLABORATORS, enabled: true },
     { label: 'Usuarios', route: ROUTES.USERS, enabled: true },
     MENU_SEPARATOR,
@@ -55,11 +56,11 @@ export const NAVIGATE_MENU_ITEM: Record<string, NavigateModel[]> = {
     { label: 'Roles', route: ROUTES.USER_ROLES, enabled: true },
   ],
   [USER_ROLE.DIRECTOR]: [
-    { label: 'Permisos', route: ROUTES.PERMISSIONS, enabled: false },
+    { label: 'Permisos', route: ROUTES.PERMISSIONS, enabled: true },
     { label: 'Colaboradores', route: ROUTES.COLLABORATORS, enabled: true },
   ],
   [USER_ROLE.SECRETARY]: [
-    { label: 'Permisos', route: ROUTES.PERMISSIONS, enabled: false },
+    { label: 'Permisos', route: ROUTES.PERMISSIONS, enabled: true },
     { label: 'Colaboradores', route: ROUTES.COLLABORATORS, enabled: true },
   ],
   [USER_ROLE.COLLABORATOR]: [

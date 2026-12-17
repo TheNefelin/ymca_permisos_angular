@@ -30,6 +30,18 @@ export const routes: Routes = [
     ],
   },
   {
+    path: ROUTES.PERMISSIONS,
+    component: MainLayout,
+    canActivate: [authGuard, roleGuard],
+    data: { roles: [USER_ROLE.ADMIN, USER_ROLE.DIRECTOR, USER_ROLE.SECRETARY] },
+    children: [
+      {
+        path: "",
+        loadChildren: () => import("@features/permissions/permissions.routes").then((m) => m.routes),
+      },
+    ],
+  },
+  {
     path: ROUTES.WORK_PLACES,
     component: MainLayout,
     canActivate: [authGuard, roleGuard],

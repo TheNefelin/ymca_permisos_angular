@@ -1,0 +1,118 @@
+<div class="grid grid-cols-1 gap-2">
+  <!-- Encabezado -->
+  <section class="flex gap-2 justify-between bg-base-200 shadow-md p-4">
+    <span class="font-bold text-2xl px-2">Permisos</span>
+  </section>
+
+  <!-- Filtros -->
+  <div class="bg-base-200 border-base-300 shadow-md p-2 flex flex-wrap items-center gap-2 w-full">
+    <app-select-search-component
+      class="min-w-0 flex-1 max-w-md"
+      placeholder="Buscar colaborador por nombre o RUT"
+      [items]="collaboratorItems()"
+      [selectedId]="selectedCollaborator()?.id_collaborator ?? undefined"
+      (selectedItem)="onCollaboratorSelect($event)" />
+    <select class="select select-accent w-28 shrink-0" (change)="onYearChange($event)">
+      @for (year of years; track year) {
+        <option [value]="year" [selected]="year === selectedYear()">{{ year }}</option>
+      }
+    </select>
+  </div>
+
+  @if (selectedCollaborator(); as collaborator) {
+    <!-- Ficha del colaborador -->
+    <div class="bg-base-100 rounded-box shadow-md p-4 flex flex-wrap items-center gap-4">
+      <div class="min-w-0">
+        <div class="font-bold">{{ collaborator.first_name }} {{ collaborator.last_name }}</div>
+        <div class="text-xs opacity-60">{{ collaborator.rut }}</div>
+      </div>
+
+      <span class="badge badge-soft badge-secondary">
+        {{ collaborator.union_status.name }} · tope {{ collaborator.union_status.days }} días
+      </span>
+
+      <div class="flex flex-wrap gap-1">
+        @for (workPlace of collaborator.work_places; track workPlace.id_work_place) {
+          <span class="badge badge-soft badge-primary">{{ workPlace.name }}</span>
+        } @empty {
+          <span class="text-xs opacity-60">Sin lugares de trabajo</span>
+        }
+      </div>
+
+      @if (summary(); as total) {
+        <div class="ml-auto flex flex-wrap items-center gap-3 text-sm">
+          <span>Usados: <strong>{{ total.used_days }}</strong></span>
+          <span>Restantes: <strong>{{ total.remaining_days }}</strong></span>
+          <span class="opacity-60">de {{ total.limit_days }} días</span>
+        </div>
+      }
+    </div>
+
+    <!-- Listado -->
+    <div class="bg-base-100 rounded-box shadow-md min-w-0">
+      <div class="flex flex-wrap justify-between items-center gap-2 p-2">
+        <div class="text-xs opacity-60 tracking-wide whitespace-nowrap">Permisos {{ permissions.total() }}</div>
+        <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
+          <app-pagination-component
+            [currentPage]="pagination.currentPage()"
+            [totalPages]="permissions.totalPages()"
+            (nextPage)="pagination.nextPage()"
+            (prevPage)="pagination.prevPage()" />
+        </div>
+      </div>
+
+      @if (permissions.errorMessage(); as message) {
+        <app-message-error-component [errorMessage]="message" />
+      }
+
+      @if (permissions.isLoading()) {
+        <div class="flex justify-center p-4">
+          <app-loading-component />
+        </div>
+      } @else {
+        <div class="overflow-x-auto">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th class="w-full">Jornada</th>
+                <th>Días</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of permissions.dataList(); track item.id_permission) {
+                <tr class="hover:bg-base-200">
+                  <td class="py-1 whitespace-nowrap">{{ item.permission_date }}</td>
+                  <td class="py-1 w-full">{{ item.permission_period.name }}</td>
+                  <td class="py-1 whitespace-nowrap">{{ item.permission_period.value }}</td>
+                  <td class="py-1">
+                    <span class="badge badge-soft {{ statusClass(item.permission_status.name) }}">
+                      {{ item.permission_status.name }}
+                    </span>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="4" class="text-center opacity-60 py-6">Sin permisos registrados para este año.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+
+      <div class="flex justify-end p-2">
+        <app-pagination-component
+          [currentPage]="pagination.currentPage()"
+          [totalPages]="permissions.totalPages()"
+          (nextPage)="pagination.nextPage()"
+          (prevPage)="pagination.prevPage()" />
+      </div>
+    </div>
+  } @else {
+    <div class="bg-base-100 rounded-box shadow-md p-6 text-center text-sm opacity-60">
+      Busca y selecciona un colaborador para ver sus permisos.
+    </div>
+  }
+</div>

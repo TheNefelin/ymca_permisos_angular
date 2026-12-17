@@ -16,6 +16,7 @@ Ninguna abierta. Próxima: definir el módulo de Permisos.
 - Scope de colaboradores por rol: Admin ve todo; Director/Secretario solo sus lugares (ocultas las acciones de escritura).
 - Timestamps `created_at`/`updated_at` expuestos en los modelos; `UnionStatus` con una sola definición.
 - Paleta: `info` agregado y blanco de contenido unificado en `oklch(98% 0.01 240)`.
+- Permisos: pantalla de solo lectura por colaborador y año (select único con nombre + RUT).
 - agent-baseline 0.8.3; build OK y 120/120 tests.
 
 ## Archivos tocados

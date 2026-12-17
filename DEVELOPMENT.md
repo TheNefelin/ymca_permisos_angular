@@ -35,6 +35,7 @@
 | 2026-12-17 | Aceptado | `input-search` (debounce 300 ms) e `input-limit` reemplazan a `pagination-filter`; el filtro se arma en cada página |
 | 2026-12-17 | Aceptado | `select-search-component` compartido con búsqueda local; la búsqueda remota queda pendiente |
 | 2026-12-17 | Aceptado | Los modelos del front espejan `created_at`/`updated_at` de cada entidad (como Roles) |
+| 2026-12-17 | Aceptado | Permisos: un select-search de colaborador (nombre + RUT) y un select de año; la tabla es de solo lectura |
 | 2026-12-16 | Aceptado | La CSR anterior queda como `ymca_permisos_angular_legacy` |
 
 ## Pendientes
@@ -53,4 +54,5 @@
 - [x] Deploy del SSR en Vercel (`API_URL` y `NG_ALLOWED_HOSTS`); `NG_ALLOWED_HOSTS` incluye el dominio de producción.
 - [x] `app.routes.server.ts`: login público con `RenderMode.Server`, panel con `Client`.
 - [x] CRUD de sindicatos y filtros de colaboradores por área/lugar con `select-search`.
-- **Siguiente paso:** Definir el módulo de Permisos.
+- [x] Pantalla de Permisos (solo lectura) por colaborador y año.
+- **Siguiente paso:** Definir el flujo de escritura/aprobación de Permisos.
