@@ -2,14 +2,18 @@
 <aside class="bg-base-100 min-h-full w-64 border-r border-base-300">
   <div class="p-4 text-xl font-bold">Menú</div>
   <ul class="menu w-full">
-    @for (item of items(); track item.label) {
-      <li>
-        @if (item.enabled) {
-          <a [routerLink]="['/', item.route]" routerLinkActive="menu-active">{{ item.label }}</a>
-        } @else {
-          <a class="menu-disabled">{{ item.label }}</a>
-        }
-      </li>
+    @for (item of items(); track $index) {
+      @if (item.separator) {
+        <li role="separator" class="my-1"><div class="divider m-0"></div></li>
+      } @else {
+        <li>
+          @if (item.enabled) {
+            <a [routerLink]="['/', item.route]" routerLinkActive="menu-active">{{ item.label }}</a>
+          } @else {
+            <a class="menu-disabled">{{ item.label }}</a>
+          }
+        </li>
+      }
     }
   </ul>
 </aside>

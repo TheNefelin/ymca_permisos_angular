@@ -39,24 +39,25 @@ export const USER_ROLE = {
 // - administrador: ve todas las features.
 // - director / secretario: equivalente "usuario" (visualización filtrada por área o lugar de trabajo).
 // - colaborador: solo sus propios datos y permisos.
+const MENU_SEPARATOR: NavigateModel = { label: '', route: '', enabled: false, separator: true };
+
 export const NAVIGATE_MENU_ITEM: Record<string, NavigateModel[]> = {
   [USER_ROLE.ADMIN]: [
-    { label: 'Colaboradores', route: ROUTES.COLLABORATORS, enabled: true },
-    { label: 'Lugares de trabajo', route: ROUTES.WORK_PLACES, enabled: true },
-    { label: 'Áreas', route: ROUTES.AREAS, enabled: true },
     { label: 'Permisos', route: ROUTES.PERMISSIONS, enabled: false },
+    { label: 'Colaboradores', route: ROUTES.COLLABORATORS, enabled: true },
     { label: 'Usuarios', route: ROUTES.USERS, enabled: true },
+    MENU_SEPARATOR,
+    { label: 'Áreas', route: ROUTES.AREAS, enabled: true },
+    { label: 'Lugares de trabajo', route: ROUTES.WORK_PLACES, enabled: true },
     { label: 'Roles', route: ROUTES.USER_ROLES, enabled: true },
   ],
   [USER_ROLE.DIRECTOR]: [
-    { label: 'Colaboradores', route: ROUTES.COLLABORATORS, enabled: true },
     { label: 'Permisos', route: ROUTES.PERMISSIONS, enabled: false },
-    { label: 'Usuarios', route: ROUTES.USERS, enabled: false },
+    { label: 'Colaboradores', route: ROUTES.COLLABORATORS, enabled: true },
   ],
   [USER_ROLE.SECRETARY]: [
-    { label: 'Colaboradores', route: ROUTES.COLLABORATORS, enabled: true },
     { label: 'Permisos', route: ROUTES.PERMISSIONS, enabled: false },
-    { label: 'Usuarios', route: ROUTES.USERS, enabled: false },
+    { label: 'Colaboradores', route: ROUTES.COLLABORATORS, enabled: true },
   ],
   [USER_ROLE.COLLABORATOR]: [
     { label: 'Mis permisos', route: ROUTES.MY_PERMISSIONS, enabled: false },

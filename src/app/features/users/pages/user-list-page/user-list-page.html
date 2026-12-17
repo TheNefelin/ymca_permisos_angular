@@ -27,18 +27,15 @@
   <div class="bg-base-100 rounded-box shadow-md min-w-0">
     <div class="flex flex-wrap justify-between items-center gap-2 p-2">
       <div class="text-xs opacity-60 tracking-wide whitespace-nowrap">Usuarios {{ users.total() }}</div>
-      <div class="flex gap-2">
+      <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
         <app-button-component [icon]="'create'" textBtn="Nuevo Usuario" (clicked)="onCreate()" class="whitespace-nowrap" />
         <app-button-component [icon]="'refresh'" textBtn="Refrescar" (clicked)="onRefresh()" />
+        <app-pagination-component
+          [currentPage]="pagination.currentPage()"
+          [totalPages]="users.totalPages()"
+          (nextPage)="pagination.nextPage()"
+          (prevPage)="pagination.prevPage()" />
       </div>
-    </div>
-
-    <div class="flex justify-end p-2">
-      <app-pagination-component
-        [currentPage]="pagination.currentPage()"
-        [totalPages]="users.totalPages()"
-        (nextPage)="pagination.nextPage()"
-        (prevPage)="pagination.prevPage()" />
     </div>
 
     @if (users.isLoading()) {
