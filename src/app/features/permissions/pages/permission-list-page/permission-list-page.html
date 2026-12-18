@@ -54,7 +54,9 @@
       }
     </div>
 
-    <!-- Listado -->
+  }
+
+  <!-- Listado -->
     <div class="bg-base-100 rounded-box shadow-md min-w-0">
       <div class="flex flex-wrap justify-between items-center gap-2 p-2">
         <div class="text-xs opacity-60 tracking-wide whitespace-nowrap">Permisos {{ permissions.total() }}</div>
@@ -135,7 +137,7 @@
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="6" class="text-center opacity-60 py-6">Sin permisos registrados para este año.</td>
+                  <td colspan="6" class="text-center opacity-60 py-6">{{ selectedCollaborator() ? 'Sin permisos registrados para este año.' : 'Selecciona un colaborador para ver sus permisos.' }}</td>
                 </tr>
               }
             </tbody>
@@ -151,9 +153,4 @@
           (prevPage)="pagination.prevPage()" />
       </div>
     </div>
-  } @else {
-    <div class="bg-base-100 rounded-box shadow-md p-6 text-center text-sm opacity-60">
-      Busca y selecciona un colaborador para ver sus permisos.
-    </div>
-  }
 </div>
