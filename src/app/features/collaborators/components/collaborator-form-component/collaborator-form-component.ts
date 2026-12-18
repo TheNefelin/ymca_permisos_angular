@@ -64,6 +64,7 @@ export class CollaboratorFormComponent {
       : { ...EMPTY_FORM },
   });
   protected readonly fieldErrors = signal<Record<string, string>>({});
+  protected readonly pendingWorkPlaceId = signal<number>(0);
 
   //-- HANDLERS --------------------------------------------------------------
   protected onRutChange(value: string): void {
@@ -97,6 +98,7 @@ export class CollaboratorFormComponent {
 
   protected onPositionChange(value: string): void {
     this.updateField('positionId', Number(value));
+    this.clearError('position');
   }
 
   protected onAreaChange(value: string): void {
@@ -111,8 +113,24 @@ export class CollaboratorFormComponent {
     );
   }
 
-  protected isWorkPlaceSelected(id: number): boolean {
-    return this.formData().workPlaceIds.includes(id);
+  protected addWorkPlace(): void {
+    const id = this.pendingWorkPlaceId();
+    if (!id) return;
+    if (!this.formData().workPlaceIds.includes(id)) {
+      this.updateField('workPlaceIds', [...this.formData().workPlaceIds, id]);
+    }
+    this.pendingWorkPlaceId.set(0);
+  }
+
+  protected removeWorkPlace(id: number): void {
+    this.updateField(
+      'workPlaceIds',
+      this.formData().workPlaceIds.filter((item) => item !== id),
+    );
+  }
+
+  protected workPlaceName(id: number): string {
+    return this.workPlaces().find((workPlace) => workPlace.id_work_place === id)?.name ?? `#${id}`;
   }
 
   protected clearError(field: string): void {
@@ -169,6 +187,7 @@ export class CollaboratorFormComponent {
     if (!form.firstName.trim()) errors['firstName'] = 'El nombre es obligatorio';
     if (!form.lastName.trim()) errors['lastName'] = 'El apellido es obligatorio';
     if (!form.unionStatusId) errors['unionStatus'] = 'Selecciona un estatus sindical';
+    if (!form.positionId) errors['position'] = 'Selecciona un cargo';
 
     return errors;
   }

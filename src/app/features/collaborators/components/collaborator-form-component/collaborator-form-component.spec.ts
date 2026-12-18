@@ -58,6 +58,7 @@ describe('CollaboratorFormComponent', () => {
     (component as any).onNameChange('firstName', 'Ana');
     (component as any).onNameChange('lastName', 'Pérez');
     (component as any).onUnionStatusChange('1');
+    (component as any).onPositionChange('1');
     (component as any).toggleWorkPlace(2);
     (component as any).onSubmit();
 
@@ -69,7 +70,7 @@ describe('CollaboratorFormComponent', () => {
         last_name: 'Pérez',
         maternal_last_name: null,
         union_status_id: 1,
-        position_id: null,
+        position_id: 1,
         work_place_ids: [2],
       },
     });

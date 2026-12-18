@@ -6,7 +6,7 @@ import { Component, input, output } from '@angular/core';
   templateUrl: './button-component.html',
 })
 export class ButtonComponent {
-  readonly icon = input<'create' | 'edit' | 'delete' | 'clear' | 'cancel' | 'refresh' | 'search' | 'save' | 'goto' | 'enable' | 'disable' | 'print' | null>(null);
+  readonly icon = input<'create' | 'edit' | 'delete' | 'clear' | 'cancel' | 'refresh' | 'search' | 'save' | 'goto' | 'enable' | 'disable' | 'print' | 'download' | null>(null);
   readonly textBtn = input<string>('')
   readonly disabled = input<boolean>(false);
   protected readonly clicked = output<void>();

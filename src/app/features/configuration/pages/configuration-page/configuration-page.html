@@ -12,13 +12,13 @@
     </p>
 
     <div class="mt-4 flex flex-wrap items-center gap-2">
-      <input type="file" class="file-input" accept=".csv,text/csv" (change)="onFileChange($event)" />
+      <input type="file" class="file-input file-input-sm file-input-secondary" accept=".csv,text/csv" (change)="onFileChange($event)" />
       <app-button-component
         icon="create"
         [textBtn]="isImporting() ? 'Importando…' : 'Importar colaboradores'"
         [disabled]="isImporting() || !fileContent()"
         (clicked)="onImport()" />
-      <app-button-component textBtn="Descargar plantilla" (clicked)="onDownloadTemplate()" />
+      <app-button-component icon="download" textBtn="Descargar plantilla" (clicked)="onDownloadTemplate()" />
     </div>
 
     @if (fileName(); as name) {
@@ -53,7 +53,7 @@
                 @for (failure of imported.failed; track $index) {
                   <tr>
                     <td>{{ failure.row }}</td>
-                    <td>{{ failure.rut ?? '—' }}</td>
+                    <td class="whitespace-nowrap">{{ failure.rut ?? '—' }}</td>
                     <td class="w-full">{{ failure.detail }}</td>
                   </tr>
                 }

@@ -29,7 +29,7 @@
     <app-message-error-component [errorMessage]="collaborators.listErrorMessage()" />
   }
 
-  @if (collaborators.mutationError() && !collaborators.showModal()) {
+  @if (collaborators.mutationError()) {
     <app-message-error-component [errorMessage]="collaborators.mutationError()" />
   }
 
@@ -61,6 +61,7 @@
             <tr>
               <th>RUT</th>
               <th class="w-full">Nombre</th>
+              <th>Cargo</th>
               <th>Sindicato</th>
               <th>Área</th>
               <th>Lugares de trabajo</th>
@@ -78,6 +79,9 @@
                 <td class="py-1 w-full whitespace-nowrap">
                   <div class="text-xs uppercase font-semibold opacity-60">{{ collaborator.first_name }}</div>
                   <div class="text-xs uppercase font-semibold opacity-60">{{ collaborator.last_name }} {{ collaborator.maternal_last_name }}</div>
+                </td>
+                <td class="py-1 whitespace-nowrap">
+                  <span class="badge badge-soft badge-neutral">{{ collaborator.position?.name ?? 'Sin cargo' }}</span>
                 </td>
                 <td class="py-1 whitespace-nowrap">
                   <span class="text-xs opacity-60 mr-1">{{ collaborator.union_status.days }} días</span>
@@ -112,7 +116,7 @@
               </tr>
             } @empty {
               <tr>
-                <td [attr.colspan]="isAdmin() ? 6 : 5" class="text-center opacity-60 py-6">No hay colaboradores registrados.</td>
+                <td [attr.colspan]="isAdmin() ? 7 : 6" class="text-center opacity-60 py-6">No hay colaboradores registrados.</td>
               </tr>
             }
           </tbody>
@@ -129,19 +133,3 @@
     </div>
   </div>
 </div>
-
-@if (collaborators.showModal()) {
-  <!-- Modal -->
-  <app-collaborator-form-component
-    [model]="collaborators.selectedItem()"
-    [unionStatuses]="unionStatuses()"
-    [positions]="positions()"
-    [areas]="areas()"
-    [areaId]="formAreaId()"
-    [workPlaces]="workPlaces()"
-    [isSaving]="collaborators.isSaving()"
-    [serverError]="collaborators.mutationError()"
-    (submitted)="onSubmit($event)"
-    (areaChanged)="onAreaChange($event)"
-    (closed)="onClear()" />
-}

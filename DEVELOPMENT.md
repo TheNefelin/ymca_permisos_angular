@@ -39,6 +39,7 @@
 | 2026-12-18 | Aceptado | Documento de permiso en `/permissions/:id` (hoja Carta, sello de agua) y Exportar PDF por el diálogo de impresión |
 | 2026-12-18 | Aceptado | Cargos como feature propia (CRUD) y select en el formulario de colaborador |
 | 2026-12-18 | Aceptado | Sección Configuración (Admin) para importar colaboradores por CSV y descargar plantilla |
+| 2026-12-18 | Propuesto | El formulario de colaborador pasa de modal a página |
 | 2026-12-16 | Aceptado | La CSR anterior queda como `ymca_permisos_angular_legacy` |
 
 ## Pendientes

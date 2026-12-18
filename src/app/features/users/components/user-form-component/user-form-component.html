@@ -9,13 +9,13 @@
           @if (selectedCollaborator(); as selected) {
             <div class="flex items-center gap-2">
               <span class="badge badge-soft badge-secondary">
-                {{ selected.first_name }} {{ selected.last_name }} · {{ selected.rut }}
+                {{ selected.rut }} · {{ selected.first_name }} {{ selected.last_name }}
               </span>
               <app-button-component icon="clear" (clicked)="onClearCollaborator()" />
             </div>
           } @else {
             <input
-              class="input w-full"
+              class="input input-accent w-full"
               type="search"
               placeholder="Buscar por nombre o RUT..."
               maxlength="100"
@@ -31,7 +31,7 @@
                   @for (collaborator of result.items; track collaborator.id_collaborator) {
                     <li>
                       <button type="button" (click)="onSelectCollaborator(collaborator)">
-                        {{ collaborator.first_name }} {{ collaborator.last_name }} · {{ collaborator.rut }}
+                        {{ collaborator.rut }} · {{ collaborator.first_name }} {{ collaborator.last_name }}
                       </button>
                     </li>
                   }
@@ -45,7 +45,7 @@
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Correo</legend>
         <input
-          class="input w-full"
+          class="input input-accent w-full"
           [class.input-error]="fieldErrors()['email']"
           type="email"
           maxlength="255"
@@ -65,7 +65,7 @@
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Rol</legend>
         <select
-          class="select w-full"
+          class="select select-accent w-full"
           [class.select-error]="fieldErrors()['role']"
           name="user_role"
           [ngModel]="formData().userRoleId"

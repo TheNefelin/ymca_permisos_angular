@@ -1,12 +1,11 @@
-<div class="modal modal-open">
-  <div class="modal-box">
+<div class="bg-base-100 rounded-box shadow-md p-4 max-w-3xl">
     <h3 class="font-bold text-lg">{{ model() ? 'Editar colaborador' : 'Nuevo colaborador' }}</h3>
 
     <form class="py-4" (ngSubmit)="onSubmit()">
       <fieldset class="fieldset">
         <legend class="fieldset-legend">RUT</legend>
         <input
-          class="input w-full"
+          class="input input-accent w-full"
           [class.input-error]="fieldErrors()['rut']"
           type="text"
           placeholder="12345678-9"
@@ -24,7 +23,7 @@
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Nombre</legend>
         <input
-          class="input w-full"
+          class="input input-accent w-full"
           [class.input-error]="fieldErrors()['firstName']"
           type="text"
           name="first_name"
@@ -40,7 +39,7 @@
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Apellido paterno</legend>
         <input
-          class="input w-full"
+          class="input input-accent w-full"
           [class.input-error]="fieldErrors()['lastName']"
           type="text"
           name="last_name"
@@ -56,7 +55,7 @@
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Apellido materno (opcional)</legend>
         <input
-          class="input w-full"
+          class="input input-accent w-full"
           type="text"
           name="maternal_last_name"
           maxlength="100"
@@ -68,7 +67,7 @@
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Estatus sindical</legend>
         <select
-          class="select w-full"
+          class="select select-accent w-full"
           [class.select-error]="fieldErrors()['unionStatus']"
           name="union_status"
           [ngModel]="formData().unionStatusId"
@@ -86,25 +85,28 @@
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Cargo</legend>
         <select
-          class="select w-full"
+          class="select select-accent w-full"
           name="position"
           [ngModel]="formData().positionId"
           (ngModelChange)="onPositionChange($event)">
-          <option [value]="0">Sin cargo</option>
+          <option [value]="0" disabled>Selecciona un cargo</option>
           @for (position of positions(); track position.id_position) {
             <option [value]="position.id_position">{{ position.name }}</option>
           }
         </select>
+        @if (fieldErrors()['position']) {
+          <p class="text-error text-xs">{{ fieldErrors()['position'] }}</p>
+        }
       </fieldset>
 
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Área</legend>
         <select
-          class="select w-full"
+          class="select select-accent w-full"
           name="area"
           [ngModel]="areaId()"
           (ngModelChange)="onAreaChange($event)">
-          <option [value]="0">Todas las áreas</option>
+          <option [value]="0" disabled>Selecciona un área</option>
           @for (area of areas(); track area.id_area) {
             <option [value]="area.id_area">{{ area.name }}</option>
           }
@@ -113,19 +115,33 @@
 
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Lugares de trabajo</legend>
-        <div class="grid grid-cols-1 gap-1 max-h-48 overflow-y-auto">
-          @for (workPlace of workPlaces(); track workPlace.id_work_place) {
-            <label class="label cursor-pointer justify-start gap-2">
-              <input
-                type="checkbox"
-                class="checkbox checkbox-primary"
-                [checked]="isWorkPlaceSelected(workPlace.id_work_place)"
-                (change)="toggleWorkPlace(workPlace.id_work_place)" />
-              <span class="label-text">{{ workPlace.name }}</span>
-              <span class="text-xs opacity-60">{{ workPlace.area.name }}</span>
-            </label>
+        <div class="flex flex-wrap items-center gap-2">
+          <select
+            class="select select-accent"
+            name="pending_work_place"
+            [disabled]="!areaId()"
+            [ngModel]="pendingWorkPlaceId()"
+            (ngModelChange)="pendingWorkPlaceId.set(+$event)">
+            <option [value]="0" disabled>Selecciona un lugar</option>
+            @for (workPlace of workPlaces(); track workPlace.id_work_place) {
+              <option [value]="workPlace.id_work_place">{{ workPlace.name }}</option>
+            }
+          </select>
+          <app-button-component
+            icon="create"
+            textBtn="Agregar"
+            [disabled]="!pendingWorkPlaceId()"
+            (clicked)="addWorkPlace()" />
+        </div>
+
+        <div class="mt-2 flex flex-wrap gap-1">
+          @for (id of formData().workPlaceIds; track id) {
+            <span class="badge badge-soft badge-primary gap-1">
+              {{ workPlaceName(id) }}
+              <button type="button" class="cursor-pointer" aria-label="Quitar lugar" (click)="removeWorkPlace(id)">✕</button>
+            </span>
           } @empty {
-            <span class="text-xs opacity-60">No hay lugares de trabajo disponibles.</span>
+            <span class="text-xs opacity-60">Sin lugares de trabajo asignados.</span>
           }
         </div>
       </fieldset>
@@ -134,7 +150,7 @@
         <app-message-error-component [errorMessage]="serverError()" />
       }
 
-      <div class="modal-action">
+      <div class="flex justify-end gap-2 pt-4">
         <app-button-component icon="cancel" textBtn="Cancelar" (clicked)="onClose()" />
         <app-button-component
           [icon]="model() ? 'save' : 'create'"
@@ -143,6 +159,4 @@
           (clicked)="onSubmit()" />
       </div>
     </form>
-  </div>
-  <div class="modal-backdrop" (click)="onClose()"></div>
 </div>
