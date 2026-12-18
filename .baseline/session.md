@@ -13,6 +13,7 @@ Ninguna abierta. Permisos: lectura, alta, detalle y acciones hechas; faltan segu
 - Acciones conceder (Admin) y cancelar (con X); impresión solo en estados operativos.
 - Estados con `is_operational` (operativo vs historial) y `counts_toward_limit` (cupo).
 - Scope de colaboradores por rol (Admin todo; Director/Secretario sus lugares) y acciones de escritura ocultas.
+- Cargos: CRUD completo y select en el formulario de colaborador.
 - agent-baseline 0.8.3; build OK y 123/123 tests.
 
 ## Archivos tocados

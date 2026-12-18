@@ -1,0 +1,107 @@
+<div class="grid grid-cols-1 gap-2">
+  <!-- Encabezado -->
+  <section class="flex gap-2 justify-between bg-base-200 shadow-md p-4">
+    <span class="font-bold text-2xl px-2">Cargos</span>
+  </section>
+
+  <!-- Filtros -->
+  <div class="bg-base-200 border-base-300 shadow-md p-2 flex flex-wrap items-center gap-2 w-full">
+    <app-input-search-component
+      [value]="pagination.search()"
+      (searchChange)="onSearchChange($event)" />
+    <app-input-limit-component
+      [limit]="pagination.limit()"
+      (limitChange)="onLimitChange($event)" />
+  </div>
+
+  <!-- Errores -->
+  @if (positions.listErrorMessage()) {
+    <app-message-error-component [errorMessage]="positions.listErrorMessage()!" />
+  }
+
+  @if (positions.mutationError() && !positions.showModal()) {
+    <app-message-error-component [errorMessage]="positions.mutationError()!" />
+  }
+
+  <!-- Listado -->
+  <div class="bg-base-100 rounded-box shadow-md min-w-0">
+    <div class="flex flex-wrap justify-between items-center gap-2 p-2">
+      <div class="text-xs opacity-60 tracking-wide whitespace-nowrap">Cargos {{ positions.total() }}</div>
+      <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
+        <app-button-component [icon]="'create'" textBtn="Nuevo cargo" (clicked)="onCreate()" class="whitespace-nowrap" />
+        <app-button-component [icon]="'refresh'" textBtn="Refrescar" (clicked)="onRefresh()" />
+        <app-pagination-component
+          [currentPage]="pagination.currentPage()"
+          [totalPages]="positions.totalPages()"
+          (nextPage)="pagination.nextPage()"
+          (prevPage)="pagination.prevPage()" />
+      </div>
+    </div>
+
+    @if (positions.isLoading()) {
+      <div class="flex justify-center p-4">
+        <app-loading-component />
+      </div>
+    } @else {
+      <div class="overflow-x-auto">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Id</th>
+              <th class="w-full">Nombre</th>
+              <th>Estado</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of positions.dataList(); track item.id_position) {
+              <tr class="hover:bg-base-200">
+                <td class="py-1">
+                  <div class="text-2xl font-thin opacity-30 tabular-nums">{{ item.id_position }}</div>
+                </td>
+                <td class="py-1 w-full">
+                  <div class="text-xs uppercase font-semibold opacity-60">{{ item.name }}</div>
+                </td>
+                <td class="py-1 text-center">
+                  <app-is-enabled-component [isEnabled]="item.is_enabled" />
+                </td>
+                <td class="py-1 whitespace-nowrap">
+                  <div class="flex gap-1 justify-end">
+                    <app-button-component
+                      (clicked)="onToggle(item)"
+                      [icon]="item.is_enabled ? 'disable' : 'enable'"
+                      [textBtn]="item.is_enabled ? 'Desactivar' : 'Activar'" />
+                    <app-button-component (clicked)="onEdit(item)" [icon]="'edit'" />
+                    <app-button-component (clicked)="onDelete(item)" [icon]="'delete'" />
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="4" class="text-center opacity-60 py-6">No hay cargos registrados.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <div class="flex justify-end p-2">
+      <app-pagination-component
+        [currentPage]="pagination.currentPage()"
+        [totalPages]="positions.totalPages()"
+        (nextPage)="pagination.nextPage()"
+        (prevPage)="pagination.prevPage()" />
+    </div>
+  </div>
+</div>
+
+@if (positions.showModal()) {
+  <!-- Modal -->
+  <app-position-form-component
+    [model]="positions.selectedItem()"
+    [isSaving]="positions.isSaving()"
+    [serverError]="positions.mutationError()"
+    (submitted)="onSubmit($event)"
+    (closed)="onClear()" />
+}

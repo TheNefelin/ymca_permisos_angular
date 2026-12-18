@@ -69,6 +69,7 @@ describe('CollaboratorService', () => {
       last_name: 'Gómez',
       maternal_last_name: null,
       union_status_id: 1,
+      position_id: null,
       work_place_ids: [1],
     };
     service.create(data).subscribe();
@@ -86,6 +87,7 @@ describe('CollaboratorService', () => {
       last_name: 'Gómez',
       maternal_last_name: null,
       union_status_id: 2,
+      position_id: null,
       work_place_ids: [],
     };
     service.update(1, data).subscribe();

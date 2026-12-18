@@ -8,6 +8,8 @@ import { ToastService } from '@core/services/toast-service';
 import { CollaboratorFormComponent } from '@features/collaborators/components/collaborator-form-component/collaborator-form-component';
 import { Collaborator, CollaboratorRequest } from '@features/collaborators/models/collaborator-models';
 import { UnionStatus } from '@features/union-statuses/models/union-status-models';
+import { Position } from '@features/positions/models/position-models';
+import { PositionService } from '@features/positions/services/position-service';
 import { CollaboratorService } from '@features/collaborators/services/collaborator-service';
 import { Area } from '@features/areas/models/area-models';
 import { AreaService } from '@features/areas/services/area-service';
@@ -37,6 +39,7 @@ export class CollaboratorListPage {
   private readonly collaboratorService = inject(CollaboratorService);
   private readonly workPlaceService = inject(WorkPlaceService);
   private readonly areaService = inject(AreaService);
+  private readonly positionService = inject(PositionService);
   private readonly toastService = inject(ToastService);
   private readonly confirmService = inject(ConfirmService);
   private readonly sessionService = inject(SessionService);
@@ -67,6 +70,11 @@ export class CollaboratorListPage {
   protected readonly unionStatusCatalogRX = rxResource({
     params: () => 1,
     stream: () => this.collaboratorService.getUnionStatuses(),
+  });
+
+  protected readonly positionCatalogRX = rxResource({
+    params: () => 1,
+    stream: () => this.positionService.getPositions(1, 100),
   });
 
   protected readonly areaCatalogRX = rxResource({
@@ -101,6 +109,7 @@ export class CollaboratorListPage {
   };
 
   protected readonly unionStatuses = computed<UnionStatus[]>(() => this.unionStatusCatalogRX.value() ?? []);
+  protected readonly positions = computed<Position[]>(() => this.positionCatalogRX.value()?.items ?? []);
   protected readonly areas = computed<Area[]>(() => this.areaCatalogRX.value()?.items ?? []);
   protected readonly workPlaces = computed<WorkPlace[]>(() => this.workPlaceFormCatalogRX.value()?.items ?? []);
   protected readonly areaItems = computed<SelectItemModel[]>(() =>

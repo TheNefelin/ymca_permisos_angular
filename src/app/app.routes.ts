@@ -78,6 +78,18 @@ export const routes: Routes = [
     ],
   },
   {
+    path: ROUTES.POSITIONS,
+    component: MainLayout,
+    canActivate: [authGuard, roleGuard],
+    data: { roles: [USER_ROLE.ADMIN] },
+    children: [
+      {
+        path: "",
+        loadChildren: () => import("@features/positions/positions.routes").then((m) => m.routes),
+      },
+    ],
+  },
+  {
     path: ROUTES.USER_ROLES,
     component: MainLayout,
     canActivate: [authGuard, roleGuard],

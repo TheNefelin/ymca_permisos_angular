@@ -30,7 +30,7 @@
           </h1>
   
           <dl class="grid grid-cols-1 gap-2">
-            <div><strong>Trabajador/a:</strong>{{ item.collaborator.first_name }} {{ item.collaborator.last_name }} {{ item.collaborator.maternal_last_name }}</div>
+            <div><strong>Trabajador/a:</strong> {{ item.collaborator.first_name }} {{ item.collaborator.last_name }} {{ item.collaborator.maternal_last_name }}</div>
             <div><strong>Rut:</strong> {{ item.collaborator.rut }}</div>
             <div><strong>Cargo:</strong> ____________________</div>
             <div>
@@ -96,9 +96,17 @@
           }
         </div>
 
-        <div class="grid justify-arround gap-8 text-center text-xs grid-cols-2">
-          <div class="border-t border-base-content/40 pt-2">Nombre Rut y Firma Jefatura Directa</div>
-          <div class="border-t border-base-content/40 pt-2">Nombre Rut y Firma Trabajador/a</div>
+        <div class="grid grid-cols-2 items-end gap-16 text-center text-xs">
+          <div class="flex min-h-16 flex-col justify-end">
+            <div class="divider m-0"></div>
+            <p>Nombre Rut y Firma Jefatura Directa</p>
+          </div>
+          <div class="flex min-h-16 flex-col justify-end">
+            <p>{{ item.collaborator.first_name }} {{ item.collaborator.last_name }} {{ item.collaborator.maternal_last_name }}</p>
+            <p>{{ item.collaborator.rut }}</p>
+            <div class="divider m-0"></div>
+            <p>Nombre Rut y Firma Trabajador/a</p>
+          </div>
         </div>
       </div>
       </div>

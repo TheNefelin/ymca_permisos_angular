@@ -37,6 +37,7 @@
 | 2026-12-17 | Aceptado | Los modelos del front espejan `created_at`/`updated_at` de cada entidad (como Roles) |
 | 2026-12-17 | Aceptado | Permisos: un select-search de colaborador (nombre + RUT) y un select de año; la tabla es de solo lectura |
 | 2026-12-18 | Aceptado | Documento de permiso en `/permissions/:id` (hoja Carta, sello de agua) y Exportar PDF por el diálogo de impresión |
+| 2026-12-18 | Aceptado | Cargos como feature propia (CRUD) y select en el formulario de colaborador |
 | 2026-12-16 | Aceptado | La CSR anterior queda como `ymca_permisos_angular_legacy` |
 
 ## Pendientes

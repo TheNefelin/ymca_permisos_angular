@@ -84,6 +84,20 @@
       </fieldset>
 
       <fieldset class="fieldset">
+        <legend class="fieldset-legend">Cargo</legend>
+        <select
+          class="select w-full"
+          name="position"
+          [ngModel]="formData().positionId"
+          (ngModelChange)="onPositionChange($event)">
+          <option [value]="0">Sin cargo</option>
+          @for (position of positions(); track position.id_position) {
+            <option [value]="position.id_position">{{ position.name }}</option>
+          }
+        </select>
+      </fieldset>
+
+      <fieldset class="fieldset">
         <legend class="fieldset-legend">Área</legend>
         <select
           class="select w-full"

@@ -69,6 +69,7 @@ describe('CollaboratorFormComponent', () => {
         last_name: 'Pérez',
         maternal_last_name: null,
         union_status_id: 1,
+        position_id: null,
         work_place_ids: [2],
       },
     });
