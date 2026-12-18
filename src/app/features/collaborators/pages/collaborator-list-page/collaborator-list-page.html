@@ -62,6 +62,7 @@
               <th>RUT</th>
               <th class="w-full">Nombre</th>
               <th>Sindicato</th>
+              <th>Área</th>
               <th>Lugares de trabajo</th>
               @if (isAdmin()) {
                 <th class="text-center">Acciones</th>
@@ -84,6 +85,15 @@
                 </td>
                 <td class="py-1 whitespace-nowrap">
                   <div class="flex gap-1">
+                    @for (area of areasOf(collaborator); track area.id_area) {
+                      <span class="badge badge-soft badge-accent">{{ area.name }}</span>
+                    } @empty {
+                      <span class="text-xs opacity-60">Sin área</span>
+                    }
+                  </div>
+                </td>
+                <td class="py-1 whitespace-nowrap">
+                  <div class="flex gap-1">
                     @for (workPlace of collaborator.work_places; track workPlace.id_work_place) {
                       <span class="badge badge-soft badge-primary">{{ workPlace.name }}</span>
                     } @empty {
@@ -102,7 +112,7 @@
               </tr>
             } @empty {
               <tr>
-                <td [attr.colspan]="isAdmin() ? 5 : 4" class="text-center opacity-60 py-6">No hay colaboradores registrados.</td>
+                <td [attr.colspan]="isAdmin() ? 6 : 5" class="text-center opacity-60 py-6">No hay colaboradores registrados.</td>
               </tr>
             }
           </tbody>

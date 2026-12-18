@@ -12,11 +12,17 @@
       [items]="collaboratorItems()"
       [selectedId]="selectedCollaborator()?.id_collaborator ?? undefined"
       (selectedItem)="onCollaboratorSelect($event)" />
-    <select class="select select-accent w-28 shrink-0" (change)="onYearChange($event)">
+    <select class="select select-accent w-28 shrink-0" [disabled]="yearMode() === 'all'" (change)="onYearChange($event)">
       @for (year of years; track year) {
         <option [value]="year" [selected]="year === selectedYear()">{{ year }}</option>
       }
     </select>
+    <app-radio-boolean-component
+      class="shrink-0"
+      [value]="yearMode() === 'year'"
+      trueLabel="Por Año"
+      falseLabel="Todos"
+      (valueChange)="onYearModeChange($event ? 'year' : 'all')" />
   </div>
 
   @if (selectedCollaborator(); as collaborator) {
@@ -53,6 +59,10 @@
       <div class="flex flex-wrap justify-between items-center gap-2 p-2">
         <div class="text-xs opacity-60 tracking-wide whitespace-nowrap">Permisos {{ permissions.total() }}</div>
         <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
+          @if (isAdmin()) {
+            <app-button-component [icon]="'create'" textBtn="Nuevo Permiso" (clicked)="onCreate()" class="whitespace-nowrap" />
+          }
+          <app-button-component [icon]="'refresh'" textBtn="Refrescar" (clicked)="onRefresh()" />
           <app-pagination-component
             [currentPage]="pagination.currentPage()"
             [totalPages]="permissions.totalPages()"
@@ -75,26 +85,39 @@
             <thead>
               <tr>
                 <th>Fecha</th>
-                <th class="w-full">Jornada</th>
                 <th>Días</th>
-                <th>Estado</th>
+                <th class="text-center">Creado / Modificado</th>
+                <th class="w-full">Jornada</th>
+                <th class="w-28 text-center">Estado</th>
               </tr>
             </thead>
             <tbody>
               @for (item of permissions.dataList(); track item.id_permission) {
                 <tr class="hover:bg-base-200">
-                  <td class="py-1 whitespace-nowrap">{{ item.permission_date }}</td>
-                  <td class="py-1 w-full">{{ item.permission_period.name }}</td>
-                  <td class="py-1 whitespace-nowrap">{{ item.permission_period.value }}</td>
-                  <td class="py-1">
-                    <span class="badge badge-soft {{ statusClass(item.permission_status.name) }}">
+                  <td class="py-1 whitespace-nowrap">
+                    @for (detail of item.details; track detail.id_permission_detail) {
+                      <div class="text-xs">{{ detail.permission_date }}</div>
+                    }
+                  </td>
+                  <td class="py-1 whitespace-nowrap">{{ item.total_days }}</td>
+                  <td class="py-1 whitespace-nowrap text-center">
+                    <div class="text-xs">{{ item.created_at | date:'yyyy-MM-dd' }}</div>
+                    <div class="text-xs">{{ item.updated_at | date:'yyyy-MM-dd' }}</div>
+                  </td> 
+                  <td class="py-1 w-full">
+                    @for (detail of item.details; track detail.id_permission_detail) {
+                      <div class="text-xs">{{ detail.permission_period.name }} ({{ detail.permission_period.value }})</div>
+                    }
+                  </td>
+                  <td class="py-1 w-28">
+                    <span class="badge w-full justify-center {{ statusClass(item.permission_status.name) }}">
                       {{ item.permission_status.name }}
                     </span>
                   </td>
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="4" class="text-center opacity-60 py-6">Sin permisos registrados para este año.</td>
+                  <td colspan="5" class="text-center opacity-60 py-6">Sin permisos registrados para este año.</td>
                 </tr>
               }
             </tbody>

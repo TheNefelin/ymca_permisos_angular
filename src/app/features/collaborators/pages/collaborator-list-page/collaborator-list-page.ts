@@ -201,6 +201,14 @@ export class CollaboratorListPage {
     });
   }
 
+  protected areasOf(collaborator: Collaborator): Area[] {
+    const unique = new Map<number, Area>();
+    for (const workPlace of collaborator.work_places) {
+      unique.set(workPlace.area.id_area, workPlace.area);
+    }
+    return [...unique.values()];
+  }
+
   //-- METHODS --------------------------------------------------------------
   private describe(error: unknown): string {
     if (error instanceof HttpErrorResponse) {

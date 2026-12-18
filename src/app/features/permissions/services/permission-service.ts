@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '@core/services/api-service';
-import { Permission, PermissionSummary } from '@features/permissions/models/permission-models';
+import { Permission, PermissionCatalogs, PermissionRequest, PermissionSummary } from '@features/permissions/models/permission-models';
 import { API_ENDPOINTS } from '@shared/constants/routes-constant';
 import { PaginationResponse } from '@shared/models/pagination-model';
 
@@ -10,16 +10,24 @@ export class PermissionService {
   private readonly apiService = inject(ApiService);
 
   getPermissions(
-    collaboratorId: number, year: number, page = 1, limit = 10,
+    collaboratorId: number, year: number | null, page = 1, limit = 10,
   ): Observable<PaginationResponse<Permission>> {
-    return this.apiService.get<PaginationResponse<Permission>>(
-      `${API_ENDPOINTS.PERMISSIONS}?collaborator_id=${collaboratorId}&year=${year}&page=${page}&limit=${limit}`,
-    );
+    let endpoint = `${API_ENDPOINTS.PERMISSIONS}?collaborator_id=${collaboratorId}&page=${page}&limit=${limit}`;
+    if (year) endpoint += `&year=${year}`;
+    return this.apiService.get<PaginationResponse<Permission>>(endpoint);
   }
 
   getSummary(collaboratorId: number, year: number): Observable<PermissionSummary> {
     return this.apiService.get<PermissionSummary>(
       `${API_ENDPOINTS.PERMISSIONS}/summary/${collaboratorId}?year=${year}`,
     );
+  }
+
+  getCatalogs(): Observable<PermissionCatalogs> {
+    return this.apiService.get<PermissionCatalogs>(`${API_ENDPOINTS.PERMISSIONS}/catalogs`);
+  }
+
+  createPermission(data: PermissionRequest): Observable<Permission> {
+    return this.apiService.post<Permission, PermissionRequest>(API_ENDPOINTS.PERMISSIONS, data);
   }
 }

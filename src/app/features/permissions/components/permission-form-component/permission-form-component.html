@@ -1,0 +1,68 @@
+<div class="bg-base-100 rounded-box shadow-md p-4">
+  <div class="grid grid-cols-1 gap-4 max-w-2xl">
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Colaborador</legend>
+      <app-select-search-component
+        placeholder="Buscar colaborador por nombre o RUT"
+        [items]="collaboratorItems()"
+        [selectedId]="selectedCollaborator()?.id ?? undefined"
+        (selectedItem)="onCollaboratorSelect($event)" />
+      @if (fieldErrors()['collaborator']) {
+        <p class="text-error text-xs">{{ fieldErrors()['collaborator'] }}</p>
+      }
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Días</legend>
+      @for (row of rows(); track $index; let i = $index) {
+        <div class="flex items-center gap-2">
+          <input
+            type="date"
+            class="input input-accent"
+            [value]="row.permissionDate"
+            (input)="onRowDateChange(i, $any($event.target).value)" />
+          <select
+            class="select select-accent"
+            [value]="row.permissionPeriodId"
+            (change)="onRowPeriodChange(i, $any($event.target).value)">
+            <option value="0" disabled hidden>Jornada</option>
+            @for (period of periods(); track period.id_permission_period) {
+              <option [value]="period.id_permission_period">{{ period.name }} ({{ period.value }})</option>
+            }
+          </select>
+          <app-button-component icon="delete" (clicked)="removeRow(i)" />
+        </div>
+      }
+      <div class="flex items-center gap-2 mt-1">
+        <app-button-component icon="create" textBtn="Agregar día" (clicked)="addRow()" />
+        <span class="text-sm opacity-60">Total: {{ totalDays() }} días</span>
+      </div>
+      @if (fieldErrors()['rows']) {
+        <p class="text-error text-xs">{{ fieldErrors()['rows'] }}</p>
+      }
+    </fieldset>
+
+    <fieldset class="fieldset">
+      <legend class="fieldset-legend">Motivo (opcional)</legend>
+      <textarea
+        class="textarea w-full"
+        maxlength="500"
+        placeholder="Detalle del permiso"
+        [value]="reason()"
+        (input)="onReasonChange($any($event.target).value)"></textarea>
+    </fieldset>
+
+    @if (serverError()) {
+      <app-message-error-component [errorMessage]="serverError()!" />
+    }
+
+    <div class="flex justify-end gap-2">
+      <app-button-component icon="cancel" textBtn="Cancelar" (clicked)="onClose()" />
+      <app-button-component
+        icon="create"
+        [textBtn]="isSaving() ? 'Registrando…' : 'Registrar'"
+        [disabled]="isSaving()"
+        (clicked)="onSubmit()" />
+    </div>
+  </div>
+</div>

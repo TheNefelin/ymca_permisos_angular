@@ -1,0 +1,22 @@
+<div class="flex items-center gap-3">
+  <label class="flex items-center gap-1 text-sm">
+    <input
+      type="radio"
+      class="radio radio-accent radio-sm"
+      [name]="groupName"
+      [checked]="value()"
+      [disabled]="disabled()"
+      (change)="valueChange.emit(true)" />
+    {{ trueLabel() }}
+  </label>
+  <label class="flex items-center gap-1 text-sm">
+    <input
+      type="radio"
+      class="radio radio-accent radio-sm"
+      [name]="groupName"
+      [checked]="!value()"
+      [disabled]="disabled()"
+      (change)="valueChange.emit(false)" />
+    {{ falseLabel() }}
+  </label>
+</div>
