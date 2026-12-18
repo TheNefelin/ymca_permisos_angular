@@ -24,6 +24,9 @@ apiProxy.use(async (req, res) => {
 
     res.status(upstream.status);
     copyResponseHeaders(upstream.headers, res);
+    // Datos autenticados: nunca cachear ni revalidar con ETag (evita 304 con datos viejos).
+    res.setHeader('Cache-Control', 'no-store');
+    res.removeHeader('ETag');
     res.send(Buffer.from(await upstream.arrayBuffer()));
   } catch {
     res.status(502).json({ detail: 'No se pudo conectar con la API' });

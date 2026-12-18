@@ -14,6 +14,8 @@ import { apiProxy } from '@server/proxy/api-proxy';
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
 const app = express();
+// Las respuestas de datos no se cachean ni revalidan por ETag (ver apiProxy).
+app.set('etag', false);
 const angularApp = new AngularNodeAppEngine({ allowedHosts: getAllowedHosts() });
 
 // API: proxy same-origin hacia FastAPI (detalle en server/proxy/api-proxy.ts).
