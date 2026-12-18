@@ -38,6 +38,7 @@
 | 2026-12-17 | Aceptado | Permisos: un select-search de colaborador (nombre + RUT) y un select de año; la tabla es de solo lectura |
 | 2026-12-18 | Aceptado | Documento de permiso en `/permissions/:id` (hoja Carta, sello de agua) y Exportar PDF por el diálogo de impresión |
 | 2026-12-18 | Aceptado | Cargos como feature propia (CRUD) y select en el formulario de colaborador |
+| 2026-12-18 | Aceptado | Sección Configuración (Admin) para importar colaboradores por CSV y descargar plantilla |
 | 2026-12-16 | Aceptado | La CSR anterior queda como `ymca_permisos_angular_legacy` |
 
 ## Pendientes
@@ -57,4 +58,5 @@
 - [x] `app.routes.server.ts`: login público con `RenderMode.Server`, panel con `Client`.
 - [x] CRUD de sindicatos y filtros de colaboradores por área/lugar con `select-search`.
 - [x] Permisos: alta, detalle imprimible, conceder/cancelar y selector por colaborador/año.
+- [x] Configuración: importación de colaboradores por CSV con plantilla y reporte.
 - **Siguiente paso:** Cerrar los accesos por rol en la API (hallazgos de auditoría).

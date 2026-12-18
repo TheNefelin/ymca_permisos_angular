@@ -16,6 +16,7 @@ export const ROUTES = {
   MY_PERMISSIONS: 'my-permissions',
   USERS: 'users',
   USER_ROLES: 'user-roles',
+  CONFIGURATION: 'configuration',
 } as const;
 
 // Bases de recursos de la API (relativas a environment.apiUrl)
@@ -57,6 +58,8 @@ export const NAVIGATE_MENU_ITEM: Record<string, NavigateModel[]> = {
     { label: 'Áreas', route: ROUTES.AREAS, enabled: true },
     { label: 'Lugares de trabajo', route: ROUTES.WORK_PLACES, enabled: true },
     { label: 'Roles', route: ROUTES.USER_ROLES, enabled: true },
+    MENU_SEPARATOR,
+    { label: 'Configuración', route: ROUTES.CONFIGURATION, enabled: true },
   ],
   [USER_ROLE.DIRECTOR]: [
     { label: 'Permisos', route: ROUTES.PERMISSIONS, enabled: true },

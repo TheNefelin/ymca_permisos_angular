@@ -1,0 +1,67 @@
+<div class="grid grid-cols-1 gap-2">
+  <!-- Encabezado -->
+  <section class="flex gap-2 justify-between bg-base-200 shadow-md p-4">
+    <span class="font-bold text-2xl px-2">Configuración</span>
+  </section>
+
+  <div class="bg-base-100 rounded-box shadow-md p-4">
+    <h2 class="font-semibold">Importar colaboradores</h2>
+    <p class="text-sm opacity-60">
+      CSV con encabezado: rut, first_name, last_name, maternal_last_name, union_status,
+      position, work_places. Los lugares se separan con |. Por RUT: crea o actualiza.
+    </p>
+
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <input type="file" class="file-input" accept=".csv,text/csv" (change)="onFileChange($event)" />
+      <app-button-component
+        icon="create"
+        [textBtn]="isImporting() ? 'Importando…' : 'Importar colaboradores'"
+        [disabled]="isImporting() || !fileContent()"
+        (clicked)="onImport()" />
+      <app-button-component textBtn="Descargar plantilla" (clicked)="onDownloadTemplate()" />
+    </div>
+
+    @if (fileName(); as name) {
+      <p class="mt-2 text-xs opacity-60">Archivo: {{ name }}</p>
+    }
+
+    @if (errorMessage(); as message) {
+      <div class="mt-2">
+        <app-message-error-component [errorMessage]="message" />
+      </div>
+    }
+
+    @if (result(); as imported) {
+      <div class="mt-4 grid gap-2">
+        <div class="flex flex-wrap gap-2 text-sm">
+          <span class="badge badge-success">Creados: {{ imported.created }}</span>
+          <span class="badge badge-info">Actualizados: {{ imported.updated }}</span>
+          <span class="badge badge-error">Con error: {{ imported.failed.length }}</span>
+        </div>
+
+        @if (imported.failed.length) {
+          <div class="overflow-x-auto">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Fila</th>
+                  <th>RUT</th>
+                  <th class="w-full">Motivo</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (failure of imported.failed; track $index) {
+                  <tr>
+                    <td>{{ failure.row }}</td>
+                    <td>{{ failure.rut ?? '—' }}</td>
+                    <td class="w-full">{{ failure.detail }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

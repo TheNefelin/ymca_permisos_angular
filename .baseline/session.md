@@ -14,6 +14,7 @@ Ninguna abierta. Permisos: lectura, alta, detalle y acciones hechas; faltan segu
 - Estados con `is_operational` (operativo vs historial) y `counts_toward_limit` (cupo).
 - Scope de colaboradores por rol (Admin todo; Director/Secretario sus lugares) y acciones de escritura ocultas.
 - Cargos: CRUD completo y select en el formulario de colaborador.
+- Configuración: importación de colaboradores por CSV con plantilla y reporte.
 - agent-baseline 0.8.3; build OK y 123/123 tests.
 
 ## Archivos tocados
