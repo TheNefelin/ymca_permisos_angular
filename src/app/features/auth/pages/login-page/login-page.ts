@@ -37,7 +37,7 @@ export class LoginPage {
         .subscribe({
           next: (user) => {
             this.sessionService.setUser(user);
-            this.router.navigate(['/', ROUTES.COLLABORATORS]);
+            this.router.navigate(['/', ROUTES.PERMISSIONS]);
           },
           error: (error) => this.errorMessage.set(this.describeError(error)),
         });

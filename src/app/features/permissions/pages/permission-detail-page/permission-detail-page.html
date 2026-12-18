@@ -84,7 +84,7 @@
                 <tr>
                   <td class="py-1 text-center">{{ summary()?.limit_days ?? 0 }}</td>
                   <td class="py-1 text-center">{{ summary()?.used_days ?? 0 }}</td>
-                  <td class="py-1 text-center">{{ summary()?.pending_days ?? 0 }}</td>
+                  <td class="py-1 text-center">{{ requestedDays() }}</td>
                   <td class="py-1 text-center">{{ remainingDays() }}</td>
                 </tr>
               </tbody>

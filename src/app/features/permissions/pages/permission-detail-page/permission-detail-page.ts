@@ -49,10 +49,15 @@ export class PermissionDetailPage {
   protected readonly summary = computed<PermissionSummary | null>(() => this.summaryRX.value() ?? null);
 
   /** Tope - concedidos - solicitados (resto proyectado del año). */
+  protected readonly requestedDays = computed<number>(() => this.permission()?.total_days ?? 0);
+
   protected readonly remainingDays = computed<number>(() => {
     const total = this.summary();
     if (!total) return 0;
-    return Math.round((total.limit_days - total.used_days - total.pending_days) * 10) / 10;
+    // Si este permiso ya está concedido, sus días ya están en used_days.
+    const alreadyCounted = this.permission()?.permission_status.counts_toward_limit ?? false;
+    const discount = alreadyCounted ? 0 : this.requestedDays();
+    return Math.round((total.limit_days - total.used_days - discount) * 10) / 10;
   });
 
   //-- HANDLERS --------------------------------------------------------------

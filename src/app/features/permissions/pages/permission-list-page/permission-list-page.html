@@ -89,9 +89,9 @@
             <thead>
               <tr>
                 <th>Fecha</th>
+                <th class="w-full">Jornada</th>                
                 <th>Días</th>
                 <th class="text-center">Creado / Modificado</th>
-                <th class="w-full">Jornada</th>
                 <th class="w-28 text-center">Estado</th>
                 <th class="text-center">Acciones</th>
               </tr>
@@ -104,16 +104,16 @@
                       <div class="text-xs">{{ detail.permission_date }}</div>
                     }
                   </td>
-                  <td class="py-1 whitespace-nowrap">{{ item.total_days }}</td>
-                  <td class="py-1 whitespace-nowrap text-center">
-                    <div class="text-xs">{{ item.created_at | date:'yyyy-MM-dd' }}</div>
-                    <div class="text-xs">{{ item.updated_at | date:'yyyy-MM-dd' }}</div>
-                  </td> 
                   <td class="py-1 w-full">
                     @for (detail of item.details; track detail.id_permission_detail) {
                       <div class="text-xs">{{ detail.permission_period.name }} ({{ detail.permission_period.value }})</div>
                     }
-                  </td>
+                  </td>                  
+                  <td class="py-1 whitespace-nowrap text-center">{{ item.total_days }}</td>
+                  <td class="py-1 whitespace-nowrap text-center">
+                    <div class="text-xs">{{ item.created_at | date:'yyyy-MM-dd' }}</div>
+                    <div class="text-xs">{{ item.updated_at | date:'yyyy-MM-dd' }}</div>
+                  </td> 
                   <td class="py-1 w-28">
                     <span class="badge w-full justify-center {{ statusClass(item.permission_status.name) }}">
                       {{ item.permission_status.name }}
