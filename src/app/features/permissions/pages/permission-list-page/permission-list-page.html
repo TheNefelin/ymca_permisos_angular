@@ -75,6 +75,10 @@
         <app-message-error-component [errorMessage]="message" />
       }
 
+      @if (mutationError(); as message) {
+        <app-message-error-component [errorMessage]="message" />
+      }
+
       @if (permissions.isLoading()) {
         <div class="flex justify-center p-4">
           <app-loading-component />
@@ -89,6 +93,7 @@
                 <th class="text-center">Creado / Modificado</th>
                 <th class="w-full">Jornada</th>
                 <th class="w-28 text-center">Estado</th>
+                <th class="text-center">Acciones</th>
               </tr>
             </thead>
             <tbody>
@@ -114,10 +119,23 @@
                       {{ item.permission_status.name }}
                     </span>
                   </td>
+                  <td class="py-1 whitespace-nowrap">
+                    <div class="flex gap-1 justify-end">
+                      @if (!item.permission_status.is_final) {
+                        <app-button-component icon="print" (clicked)="onDetail(item)" />
+                        @if (!item.permission_status.counts_toward_limit && isAdmin()) {
+                          <app-button-component icon="save" (clicked)="onGrant(item)" />
+                        }
+                        @if (canManage() && (isAdmin() || !item.permission_status.counts_toward_limit)) {
+                          <app-button-component icon="cancel" (clicked)="onCancel(item)" />
+                        }
+                      }
+                    </div>
+                  </td>
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="5" class="text-center opacity-60 py-6">Sin permisos registrados para este año.</td>
+                  <td colspan="6" class="text-center opacity-60 py-6">Sin permisos registrados para este año.</td>
                 </tr>
               }
             </tbody>

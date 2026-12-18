@@ -1,8 +1,11 @@
 import { DatePipe } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { ConfirmService } from '@core/services/confirm-service';
 import { SessionService } from '@core/services/session-service';
+import { ToastService } from '@core/services/toast-service';
 import { Collaborator } from '@features/collaborators/models/collaborator-models';
 import { CollaboratorService } from '@features/collaborators/services/collaborator-service';
 import { Permission, PermissionSummary } from '@features/permissions/models/permission-models';
@@ -27,6 +30,8 @@ export class PermissionListPage {
   private readonly collaboratorService = inject(CollaboratorService);
   private readonly permissionService = inject(PermissionService);
   private readonly sessionService = inject(SessionService);
+  private readonly confirmService = inject(ConfirmService);
+  private readonly toastService = inject(ToastService);
   private readonly router = inject(Router);
 
   //-- STATES ---------------------------------------------------------------
@@ -35,9 +40,15 @@ export class PermissionListPage {
   protected readonly selectedYear = signal<number>(new Date().getFullYear());
   /** 'year' = filtra por el año elegido; 'all' = todos los años. */
   protected readonly yearMode = signal<'year' | 'all'>('year');
+  protected readonly mutationError = signal<string | null>(null);
   protected readonly isAdmin = computed<boolean>(() =>
     this.sessionService.user()?.user_role.name === USER_ROLE.ADMIN,
   );
+  // Por ahora Director/a y Secretario/a comparten permisos; se separan si hace falta.
+  protected readonly canManage = computed<boolean>(() => {
+    const role = this.sessionService.user()?.user_role.name;
+    return role === USER_ROLE.ADMIN || role === USER_ROLE.DIRECTOR || role === USER_ROLE.SECRETARY;
+  });
 
   private readonly currentYear = new Date().getFullYear();
   protected readonly years = Array.from({ length: 6 }, (_, i) => this.currentYear - i);
@@ -121,8 +132,47 @@ export class PermissionListPage {
     this.summaryRX.reload();
   }
 
+  protected onGrant(item: Permission): void {
+    this.mutationError.set(null);
+    this.permissionService.grantPermission(item.id_permission).subscribe({
+      next: () => {
+        this.toastService.show('Permiso concedido correctamente');
+        this.onRefresh();
+      },
+      error: (error) => this.mutationError.set(this.describe(error)),
+    });
+  }
+
+  protected async onCancel(item: Permission): Promise<void> {
+    const confirmed = await this.confirmService.confirm({
+      title: 'Cancelar permiso',
+      message: '¿Cancelar este permiso? Si estaba concedido, se liberan sus días.',
+    });
+    if (!confirmed) return;
+
+    this.mutationError.set(null);
+    this.permissionService.cancelPermission(item.id_permission).subscribe({
+      next: () => {
+        this.toastService.show('Permiso cancelado correctamente');
+        this.onRefresh();
+      },
+      error: (error) => this.mutationError.set(this.describe(error)),
+    });
+  }
+
+  protected onDetail(item: Permission): void {
+    this.router.navigate(['/', ROUTES.PERMISSIONS, item.id_permission]);
+  }
+
+  private describe(error: unknown): string {
+    if (error instanceof HttpErrorResponse) {
+      return error.error?.detail ?? 'Ocurrió un error inesperado';
+    }
+    return 'Ocurrió un error inesperado';
+  }
+
   private readonly statusBadge: Record<string, string> = {
-    Solicitado: 'badge-accent',
+    Solicitado: 'badge-secondary',
     Concedido: 'badge-success',
     Cancelado: 'badge-error',
   };

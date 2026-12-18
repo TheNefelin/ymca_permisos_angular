@@ -1,3 +1,6 @@
+import { UnionStatus } from '@features/union-statuses/models/union-status-models';
+import { WorkPlace } from '@features/work-places/models/work-place-models';
+
 export interface PermissionPeriod {
   id_permission_period: number;
   name: string;
@@ -48,4 +51,25 @@ export interface PermissionRequest {
   collaborator_id: number;
   reason: string | null;
   details: PermissionDetailRequest[];
+}
+
+export interface PermissionCollaborator {
+  id_collaborator: number;
+  rut: string;
+  first_name: string;
+  last_name: string;
+  maternal_last_name: string | null;
+  union_status: UnionStatus;
+  work_places: WorkPlace[];
+}
+
+export interface PermissionById {
+  id_permission: number;
+  reason: string | null;
+  permission_status: PermissionStatus;
+  details: PermissionDetail[];
+  total_days: number;
+  collaborator: PermissionCollaborator;
+  created_at: string;
+  updated_at: string;
 }

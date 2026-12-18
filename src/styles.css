@@ -9,6 +9,8 @@
 :root,
 /* Ajustes de color del tema light (valores de partida, fáciles de retocar). */
 [data-theme='light'] {
+  --color-primary: oklch(71.26% 0.1331 228.94);
+  --color-primary-content: oklch(98% 0.01 240);
   --color-success: oklch(52% 0.15 162);
   --color-success-content: oklch(98% 0.01 240);
   --color-warning: oklch(78.572% 0.16049 92.746);
@@ -39,4 +41,18 @@ body {
 
 html {
   scrollbar-width: none !important; 
+}
+
+/* Impresión del comprobante: la hoja es una Carta completa (216×279 mm). */
+@media print {
+  @page {
+    size: letter;
+    margin: 0;
+  }
+
+  .print-area {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }

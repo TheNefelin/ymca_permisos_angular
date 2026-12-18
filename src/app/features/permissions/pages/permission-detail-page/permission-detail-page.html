@@ -1,0 +1,107 @@
+<div class="grid grid-cols-1 gap-2">
+  <!-- Encabezado -->
+  <section class="flex flex-wrap gap-2 justify-between bg-base-200 shadow-md p-4 print:hidden">
+    <span class="font-bold text-2xl px-2">Detalle del permiso</span>
+    <div class="flex gap-2">
+      <app-button-component icon="goto" textBtn="Volver" (clicked)="onBack()" />
+      <app-button-component icon="print" textBtn="Exportar PDF" (clicked)="onExportPdf()" />
+    </div>
+  </section>
+
+  @if (permissionRX.isLoading()) {
+    <div class="flex justify-center p-4">
+      <app-loading-component />
+    </div>
+  } @else if (permissionRX.error()) {
+    <app-message-error-component errorMessage="No se pudo cargar el permiso." />
+  } @else if (permission(); as item) {
+    <div class="overflow-x-auto">
+      <div class="print-area relative mx-auto min-h-[279mm] w-[216mm] overflow-hidden rounded-box bg-white p-[12mm] text-black shadow-md">
+      <img
+        src="images/watermark.png"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-0 h-full w-full object-contain" />
+
+      <div class="relative flex min-h-[255mm] w-full flex-col justify-between gap-8 pb-10">
+        <div>
+          <h1 class="text-center text-xl font-bold uppercase text-primary pt-24 pb-8">
+            Formulario solicitud días administrativos
+          </h1>
+  
+          <dl class="grid grid-cols-1 gap-2">
+            <div><strong>Trabajador/a:</strong>{{ item.collaborator.first_name }} {{ item.collaborator.last_name }} {{ item.collaborator.maternal_last_name }}</div>
+            <div><strong>Rut:</strong> {{ item.collaborator.rut }}</div>
+            <div><strong>Cargo:</strong> ____________________</div>
+            <div>
+              <strong>Centro de trabajo:</strong>
+              @for (place of item.collaborator.work_places; track place.id_work_place) {
+                {{ place.name }}@if (!$last) {, }
+              }
+            </div>
+            <div><strong>Fecha de solicitud:</strong> {{ item.created_at | date:'dd/MM/yyyy' }}</div>
+            <div><strong>Autorizado por:</strong> ____________________</div>
+          </dl>
+        </div>
+           
+        <div>
+          <h2 class="font-semibold">Detalle días administrativos {{ year() }}</h2>
+          <div class="overflow-x-auto">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Jornada</th>
+                  <th>Días</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (detail of item.details; track detail.id_permission_detail) {
+                  <tr>
+                    <td class="py-1">{{ detail.permission_date }}</td>
+                    <td class="py-1">{{ detail.permission_period.name }}</td>
+                    <td class="py-1">{{ detail.permission_period.value }}</td>
+                    <td class="py-1">{{ item.permission_status.name }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+
+          <h2 class="font-semibold pt-4">Resumen Acumulado {{ year() }}</h2>
+          <div class="overflow-x-auto">
+            <table class="table table-sm">
+              <thead>
+                <tr>
+                  <th>Días por Año</th>
+                  <th>Días Concedidos</th>
+                  <th>Días Solicitados</th>
+                  <th>Días Restantes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="py-1 text-center">{{ 5 }}</td>
+                  <td class="py-1 text-center">{{ 1.5 }}</td>
+                  <td class="py-1 text-center">{{ item.total_days }}</td>
+                  <td class="py-1 text-center">{{ 5 - 1.5 - item.total_days }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+  
+          @if (item.reason) {
+            <p class="pt-4 text-sm"><strong>Motivo:</strong> {{ item.reason }}</p>
+          }
+        </div>
+
+        <div class="grid justify-arround gap-8 text-center text-xs grid-cols-2">
+          <div class="border-t border-base-content/40 pt-2">Nombre Rut y Firma Jefatura Directa</div>
+          <div class="border-t border-base-content/40 pt-2">Nombre Rut y Firma Trabajador/a</div>
+        </div>
+      </div>
+      </div>
+    </div>
+  }
+</div>

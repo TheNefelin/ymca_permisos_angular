@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '@core/services/api-service';
-import { Permission, PermissionCatalogs, PermissionRequest, PermissionSummary } from '@features/permissions/models/permission-models';
+import { Permission, PermissionById, PermissionCatalogs, PermissionRequest, PermissionSummary } from '@features/permissions/models/permission-models';
 import { API_ENDPOINTS } from '@shared/constants/routes-constant';
 import { PaginationResponse } from '@shared/models/pagination-model';
 
@@ -27,7 +27,23 @@ export class PermissionService {
     return this.apiService.get<PermissionCatalogs>(`${API_ENDPOINTS.PERMISSIONS}/catalogs`);
   }
 
+  grantPermission(id: number): Observable<Permission> {
+    return this.apiService.patch<Permission, Record<string, never>>(
+      `${API_ENDPOINTS.PERMISSIONS}/${id}/grant`, {},
+    );
+  }
+
+  cancelPermission(id: number): Observable<Permission> {
+    return this.apiService.patch<Permission, Record<string, never>>(
+      `${API_ENDPOINTS.PERMISSIONS}/${id}/cancel`, {},
+    );
+  }
+
   createPermission(data: PermissionRequest): Observable<Permission> {
     return this.apiService.post<Permission, PermissionRequest>(API_ENDPOINTS.PERMISSIONS, data);
+  }
+
+  getPermissionById(id: number): Observable<PermissionById> {
+    return this.apiService.get<PermissionById>(`${API_ENDPOINTS.PERMISSIONS}/${id}`);
   }
 }

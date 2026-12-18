@@ -5,7 +5,7 @@
   [class.btn-primary]="icon() === 'create' || icon() === 'save'"
   [class.btn-warning]="icon() === 'edit'"
   [class.btn-error]="icon() === 'delete' || icon() === 'cancel'"
-  [class.btn-success]="icon() === 'refresh'"
+  [class.btn-success]="icon() === 'refresh' || icon() === 'print'"
   [class.btn-secondary]="icon() === 'clear' || icon() === 'search' || icon() === 'goto' || icon() === 'enable' || icon() === 'disable'">
 
   @if (icon() === 'create') { <!-- Create -->
@@ -48,6 +48,10 @@
       <path d="M0 0h16v16H0z" fill="none" />
       <path fill="currentColor" fill-rule="evenodd" d="M2 2.5a.5.5 0 0 1 .5-.5h9a.5.5 0 0 1 .354.146l2 2A.5.5 0 0 1 14 4.5v9a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5zM3 3v10h2V8.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 .5.5V13h2V4.707L11.293 3H11v2.5a.5.5 0 0 1-.5.5h-5a.5.5 0 0 1-.5-.5V3zm3 0v2h4V3z" clip-rule="evenodd" />
     </svg>    
+  } @else if (icon() === 'print') { <!-- Print -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3m-3 11H8v-5h8zm3-7c-.55 0-1-.45-1-1s.45-1 1-1s1 .45 1 1s-.45 1-1 1m-1-9H6v4h12z"/>
+    </svg>
   } @else if (icon() === 'goto') {
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
       <path d="M0 0h24v24H0z" fill="none" />
