@@ -121,7 +121,7 @@
                   </td>
                   <td class="py-1 whitespace-nowrap">
                     <div class="flex gap-1 justify-end">
-                      @if (!item.permission_status.is_final) {
+                      @if (item.permission_status.is_operational) {
                         <app-button-component icon="print" (clicked)="onDetail(item)" />
                         @if (!item.permission_status.counts_toward_limit && isAdmin()) {
                           <app-button-component icon="save" (clicked)="onGrant(item)" />

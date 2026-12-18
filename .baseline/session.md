@@ -5,28 +5,24 @@
 
 ## Tarea activa
 
-Ninguna abierta. Próxima: definir el módulo de Permisos.
+Ninguna abierta. Permisos: lectura, alta, detalle y acciones hechas; faltan seguridad por rol y el autorizador del documento.
 
 ## Último avance comprobado
 
-- SSR con BFF `/ssr-api` desplegado en Vercel; `NG_ALLOWED_HOSTS` incluye el dominio de producción.
-- Login público con `RenderMode.Server`; panel autenticado con `Client`.
-- CRUD de áreas, lugares de trabajo, colaboradores, usuarios, roles y sindicatos.
-- `select-search`, `input-search` (debounce 300 ms) e `input-limit` compartidos; `pagination-filter` eliminado.
-- Scope de colaboradores por rol: Admin ve todo; Director/Secretario solo sus lugares (ocultas las acciones de escritura).
-- Timestamps `created_at`/`updated_at` expuestos en los modelos; `UnionStatus` con una sola definición.
-- Paleta: `info` agregado y blanco de contenido unificado en `oklch(98% 0.01 240)`.
-- Permisos: pantalla de solo lectura por colaborador y año (select único con nombre + RUT).
-- agent-baseline 0.8.3; build OK y 120/120 tests.
+- Permisos por colaborador/año con `select-search` (RUT · Nombre) y select de año; página de alta y detalle imprimible Carta con sello de agua.
+- Acciones conceder (Admin) y cancelar (con X); impresión solo en estados operativos.
+- Estados con `is_operational` (operativo vs historial) y `counts_toward_limit` (cupo).
+- Scope de colaboradores por rol (Admin todo; Director/Secretario sus lugares) y acciones de escritura ocultas.
+- agent-baseline 0.8.3; build OK y 123/123 tests.
 
 ## Archivos tocados
 
-- `src/app/shared/**`, `src/app/features/**`, `src/app/layouts/**`, `src/styles.css`, `DEVELOPMENT.md`
+- `src/app/features/permissions/**`, `src/app/shared/**`, `src/app/layouts/**`, `src/styles.css`, `DEVELOPMENT.md`
 
 ## Verificación (solo el resultado final)
 
 - `pnpm build` → OK.
-- `pnpm exec ng test --watch=false` → 120 passed.
+- `pnpm exec ng test --watch=false` → 123 passed.
 
 ## Bloqueos
 
@@ -34,6 +30,6 @@ Ninguna abierta. Próxima: definir el módulo de Permisos.
 
 ## Siguiente paso
 
-1. Definir las reglas del módulo de Permisos (aprobador, transiciones, devolución de días, feriados).
-2. Importación de colaboradores desde Excel.
-3. Búsqueda remota en selects; favicon y pulido del tema.
+1. Cerrar accesos: cancelar permiso ajeno, scope del rol Colaborador y GETs por rol.
+2. Alinear roles con la matriz (Director/Secretario crean permisos).
+3. Cargo y autorizador en el documento.

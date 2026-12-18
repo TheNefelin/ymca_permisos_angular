@@ -11,7 +11,7 @@ export interface PermissionStatus {
   id_permission_status: number;
   name: string;
   counts_toward_limit: boolean;
-  is_final: boolean;
+  is_operational: boolean;
 }
 
 export interface PermissionDetail {
