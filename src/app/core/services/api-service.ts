@@ -19,6 +19,10 @@ export class ApiService {
     return this.http.get<TResponse>(this.url(endpoint));
   }
 
+  getBlob(endpoint: string) {
+    return this.http.get(this.url(endpoint), { responseType: 'blob' });
+  }
+
   post<TResponse, TBody>(endpoint: string, body: TBody) {
     return this.http.post<TResponse>(this.url(endpoint), body);
   }

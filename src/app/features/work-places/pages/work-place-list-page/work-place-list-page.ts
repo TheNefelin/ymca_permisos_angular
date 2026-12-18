@@ -9,6 +9,7 @@ import { Area } from '@features/areas/models/area-models';
 import { AreaService } from '@features/areas/services/area-service';
 import { WorkPlace, WorkPlaceRequest } from '@features/work-places/models/work-place-models';
 import { WorkPlaceService } from '@features/work-places/services/work-place-service';
+import { environment } from '@environments/environment';
 import { PaginationState } from '@shared/base/pagination-state';
 import { ButtonComponent } from '@shared/components/button-component/button-component';
 import { IsEnabledComponent } from '@shared/components/is-enabled-component/is-enabled-component';
@@ -89,6 +90,10 @@ export class WorkPlaceListPage {
 
   protected onRefresh(): void {
     this.workPlacePaginationListRX.reload();
+  }
+
+  protected onExport(): void {
+    window.location.href = `${environment.apiUrl}/export/work_places`;
   }
 
   protected onCreate(): void {

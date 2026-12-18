@@ -5,6 +5,21 @@
   </section>
 
   <div class="bg-base-100 rounded-box shadow-md p-4">
+    <h2 class="font-semibold">Exportar datos</h2>
+    <p class="text-sm opacity-60">CSV por entidad o toda la base en un ZIP.</p>
+
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <select class="select select-accent" (change)="onExportChange($event)">
+        @for (entity of exportEntities; track entity.value) {
+          <option [value]="entity.value">{{ entity.label }}</option>
+        }
+      </select>
+      <app-button-component icon="download" textBtn="Descargar CSV" (clicked)="onExportEntity()" />
+      <app-button-component icon="download" textBtn="Exportar toda la BD" (clicked)="onExportAll()" />
+    </div>
+  </div>
+
+  <div class="bg-base-100 rounded-box shadow-md p-4">
     <h2 class="font-semibold">Importar colaboradores</h2>
     <p class="text-sm opacity-60">
       CSV con encabezado: rut, first_name, last_name, maternal_last_name, union_status,

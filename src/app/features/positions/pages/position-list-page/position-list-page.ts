@@ -7,6 +7,7 @@ import { ToastService } from '@core/services/toast-service';
 import { PositionFormComponent } from '@features/positions/components/position-form-component/position-form-component';
 import { Position, PositionRequest } from '@features/positions/models/position-models';
 import { PositionService } from '@features/positions/services/position-service';
+import { environment } from '@environments/environment';
 import { PaginationState } from '@shared/base/pagination-state';
 import { ButtonComponent } from '@shared/components/button-component/button-component';
 import { IsEnabledComponent } from '@shared/components/is-enabled-component/is-enabled-component';
@@ -65,6 +66,10 @@ export class PositionListPage {
 
   protected onRefresh(): void {
     this.positionListRX.reload();
+  }
+
+  protected onExport(): void {
+    window.location.href = `${environment.apiUrl}/export/positions`;
   }
 
   protected onCreate(): void {

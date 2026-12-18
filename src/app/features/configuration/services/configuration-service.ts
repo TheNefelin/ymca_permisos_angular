@@ -21,4 +21,12 @@ export class ConfigurationService {
       `${API_ENDPOINTS.COLLABORATORS}/import`, { content },
     );
   }
+
+  exportEntity(entity: string): Observable<Blob> {
+    return this.apiService.getBlob(`export/${entity}`);
+  }
+
+  exportAll(): Observable<Blob> {
+    return this.apiService.getBlob('export');
+  }
 }

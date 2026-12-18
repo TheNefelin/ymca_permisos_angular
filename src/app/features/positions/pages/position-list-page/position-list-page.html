@@ -30,6 +30,7 @@
       <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
         <app-button-component [icon]="'create'" textBtn="Nuevo cargo" (clicked)="onCreate()" class="whitespace-nowrap" />
         <app-button-component [icon]="'refresh'" textBtn="Refrescar" (clicked)="onRefresh()" />
+        <app-button-component icon="download" textBtn="Exportar" (clicked)="onExport()" />
         <app-pagination-component
           [currentPage]="pagination.currentPage()"
           [totalPages]="positions.totalPages()"

@@ -5,6 +5,7 @@ import { ToastService } from '@core/services/toast-service';
 import { CollaboratorImportResult } from '@features/configuration/models/configuration-models';
 import { ConfigurationService } from '@features/configuration/services/configuration-service';
 import { ButtonComponent } from '@shared/components/button-component/button-component';
+import { saveBlob } from '@shared/utils/download';
 import { MessageErrorComponent } from '@shared/components/message-error-component/message-error-component';
 
 @Component({
@@ -23,6 +24,19 @@ export class ConfigurationPage {
   protected readonly isImporting = signal<boolean>(false);
   protected readonly result = signal<CollaboratorImportResult | null>(null);
   protected readonly errorMessage = signal<string | null>(null);
+
+  protected readonly exportEntities = [
+    { value: 'collaborators', label: 'Colaboradores' },
+    { value: 'permissions', label: 'Permisos' },
+    { value: 'permission_details', label: 'Detalles de permiso' },
+    { value: 'work_places', label: 'Lugares de trabajo' },
+    { value: 'areas', label: 'Áreas' },
+    { value: 'positions', label: 'Cargos' },
+    { value: 'union_status', label: 'Sindicatos' },
+    { value: 'users', label: 'Usuarios' },
+    { value: 'user_roles', label: 'Roles' },
+  ];
+  protected readonly selectedExport = signal<string>('collaborators');
 
   //-- HANDLERS -------------------------------------------------------------
   protected async onFileChange(event: Event): Promise<void> {
@@ -73,6 +87,25 @@ export class ConfigurationPage {
         link.click();
         URL.revokeObjectURL(url);
       },
+      error: (error) => this.errorMessage.set(this.describe(error)),
+    });
+  }
+
+  protected onExportChange(event: Event): void {
+    this.selectedExport.set((event.target as HTMLSelectElement).value);
+  }
+
+  protected onExportEntity(): void {
+    const entity = this.selectedExport();
+    this.configurationService.exportEntity(entity).subscribe({
+      next: (blob) => saveBlob(blob, `${entity}.csv`),
+      error: (error) => this.errorMessage.set(this.describe(error)),
+    });
+  }
+
+  protected onExportAll(): void {
+    this.configurationService.exportAll().subscribe({
+      next: (blob) => saveBlob(blob, 'ymca_datos.zip'),
       error: (error) => this.errorMessage.set(this.describe(error)),
     });
   }
