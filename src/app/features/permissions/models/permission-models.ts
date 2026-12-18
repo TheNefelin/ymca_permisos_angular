@@ -33,6 +33,7 @@ export interface PermissionSummary {
   year: number;
   limit_days: number;
   used_days: number;
+  pending_days: number;
   remaining_days: number;
   total_permissions: number;
 }
