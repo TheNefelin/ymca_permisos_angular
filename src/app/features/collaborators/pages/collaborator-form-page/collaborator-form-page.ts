@@ -10,8 +10,6 @@ import { UnionStatus } from '@features/union-statuses/models/union-status-models
 import { CollaboratorService } from '@features/collaborators/services/collaborator-service';
 import { Area } from '@features/areas/models/area-models';
 import { AreaService } from '@features/areas/services/area-service';
-import { Position } from '@features/positions/models/position-models';
-import { PositionService } from '@features/positions/services/position-service';
 import { WorkPlace } from '@features/work-places/models/work-place-models';
 import { WorkPlaceService } from '@features/work-places/services/work-place-service';
 import { ROUTES } from '@shared/constants/routes-constant';
@@ -28,7 +26,6 @@ export class CollaboratorFormPage {
   private readonly collaboratorService = inject(CollaboratorService);
   private readonly areaService = inject(AreaService);
   private readonly workPlaceService = inject(WorkPlaceService);
-  private readonly positionService = inject(PositionService);
   private readonly toastService = inject(ToastService);
 
   //-- STATES ---------------------------------------------------------------
@@ -58,11 +55,6 @@ export class CollaboratorFormPage {
     stream: () => this.collaboratorService.getUnionStatuses(),
   });
 
-  private readonly positionCatalogRX = rxResource({
-    params: () => 1,
-    stream: () => this.positionService.getPositions(1, 100),
-  });
-
   private readonly areaCatalogRX = rxResource({
     params: () => 1,
     stream: () => this.areaService.getAreas(1, 100),
@@ -75,7 +67,6 @@ export class CollaboratorFormPage {
   });
 
   protected readonly unionStatuses = computed<UnionStatus[]>(() => this.unionStatusCatalogRX.value() ?? []);
-  protected readonly positions = computed<Position[]>(() => this.positionCatalogRX.value()?.items ?? []);
   protected readonly areas = computed<Area[]>(() => this.areaCatalogRX.value()?.items ?? []);
   protected readonly workPlaces = computed<WorkPlace[]>(() => this.workPlaceCatalogRX.value()?.items ?? []);
 

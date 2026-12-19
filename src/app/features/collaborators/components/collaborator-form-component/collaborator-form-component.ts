@@ -2,7 +2,6 @@ import { Component, input, linkedSignal, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Collaborator, CollaboratorRequest } from '@features/collaborators/models/collaborator-models';
 import { UnionStatus } from '@features/union-statuses/models/union-status-models';
-import { Position } from '@features/positions/models/position-models';
 import { Area } from '@features/areas/models/area-models';
 import { WorkPlace } from '@features/work-places/models/work-place-models';
 import { ButtonComponent } from '@shared/components/button-component/button-component';
@@ -15,7 +14,6 @@ interface CollaboratorFormValue {
   lastName: string;
   maternalLastName: string;
   unionStatusId: number;
-  positionId: number;
   workPlaceIds: number[];
 }
 
@@ -25,7 +23,6 @@ const EMPTY_FORM: CollaboratorFormValue = {
   lastName: '',
   maternalLastName: '',
   unionStatusId: 0,
-  positionId: 0,
   workPlaceIds: [],
 };
 
@@ -38,7 +35,6 @@ export class CollaboratorFormComponent {
   //-- INPUTS / OUTPUTS -------------------------------------------------------
   readonly model = input<Collaborator | null>(null);
   readonly unionStatuses = input<UnionStatus[]>([]);
-  readonly positions = input<Position[]>([]);
   readonly areas = input<Area[]>([]);
   readonly areaId = input<number | null>(null);
   readonly workPlaces = input<WorkPlace[]>([]);
@@ -58,7 +54,6 @@ export class CollaboratorFormComponent {
           lastName: item.last_name,
           maternalLastName: item.maternal_last_name ?? '',
           unionStatusId: item.union_status.id_union_status,
-          positionId: item.position?.id_position ?? 0,
           workPlaceIds: item.work_places.map((workPlace) => workPlace.id_work_place),
         }
       : { ...EMPTY_FORM },
@@ -94,11 +89,6 @@ export class CollaboratorFormComponent {
   protected onUnionStatusChange(value: string): void {
     this.updateField('unionStatusId', Number(value));
     this.clearError('unionStatus');
-  }
-
-  protected onPositionChange(value: string): void {
-    this.updateField('positionId', Number(value));
-    this.clearError('position');
   }
 
   protected onAreaChange(value: string): void {
@@ -156,7 +146,6 @@ export class CollaboratorFormComponent {
         last_name: form.lastName.trim(),
         maternal_last_name: form.maternalLastName.trim() || null,
         union_status_id: form.unionStatusId,
-        position_id: form.positionId || null,
         work_place_ids: form.workPlaceIds,
       },
     });
@@ -187,7 +176,6 @@ export class CollaboratorFormComponent {
     if (!form.firstName.trim()) errors['firstName'] = 'El nombre es obligatorio';
     if (!form.lastName.trim()) errors['lastName'] = 'El apellido es obligatorio';
     if (!form.unionStatusId) errors['unionStatus'] = 'Selecciona un estatus sindical';
-    if (!form.positionId) errors['position'] = 'Selecciona un cargo';
 
     return errors;
   }

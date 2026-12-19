@@ -82,22 +82,6 @@
         }
       </fieldset>
 
-      <fieldset class="fieldset">
-        <legend class="fieldset-legend">Cargo</legend>
-        <select
-          class="select select-accent w-full"
-          name="position"
-          [ngModel]="formData().positionId"
-          (ngModelChange)="onPositionChange($event)">
-          <option [value]="0" disabled>Selecciona un cargo</option>
-          @for (position of positions(); track position.id_position) {
-            <option [value]="position.id_position">{{ position.name }}</option>
-          }
-        </select>
-        @if (fieldErrors()['position']) {
-          <p class="text-error text-xs">{{ fieldErrors()['position'] }}</p>
-        }
-      </fieldset>
 
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Área</legend>

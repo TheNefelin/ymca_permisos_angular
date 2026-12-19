@@ -11,7 +11,6 @@ export const ROUTES = {
   WORK_PLACES: 'work-places',
   AREAS: 'areas',
   UNION_STATUSES: 'union-statuses',
-  POSITIONS: 'positions',
   PERMISSIONS: 'permissions',
   MY_PERMISSIONS: 'my-permissions',
   USERS: 'users',
@@ -28,7 +27,6 @@ export const API_ENDPOINTS = {
   WORK_PLACES: 'work-places',
   AREAS: 'areas',
   UNION_STATUSES: 'union-statuses',
-  POSITIONS: 'positions',
   USER_ROLES: 'user-roles',
   USERS: 'users',
 } as const;
@@ -54,7 +52,6 @@ export const NAVIGATE_MENU_ITEM: Record<string, NavigateModel[]> = {
     { label: 'Usuarios', route: ROUTES.USERS, enabled: true },
     MENU_SEPARATOR,
     { label: 'Sindicatos', route: ROUTES.UNION_STATUSES, enabled: true },
-    { label: 'Cargos', route: ROUTES.POSITIONS, enabled: true },
     { label: 'Áreas', route: ROUTES.AREAS, enabled: true },
     { label: 'Lugares de trabajo', route: ROUTES.WORK_PLACES, enabled: true },
     { label: 'Roles', route: ROUTES.USER_ROLES, enabled: true },

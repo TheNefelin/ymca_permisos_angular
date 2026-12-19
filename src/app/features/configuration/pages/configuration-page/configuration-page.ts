@@ -31,7 +31,6 @@ export class ConfigurationPage {
     { value: 'permission_details', label: 'Detalles de permiso' },
     { value: 'work_places', label: 'Lugares de trabajo' },
     { value: 'areas', label: 'Áreas' },
-    { value: 'positions', label: 'Cargos' },
     { value: 'union_status', label: 'Sindicatos' },
     { value: 'users', label: 'Usuarios' },
     { value: 'user_roles', label: 'Roles' },

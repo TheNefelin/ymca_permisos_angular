@@ -32,7 +32,12 @@
           <dl class="grid grid-cols-1 gap-2">
             <div><strong>Trabajador/a:</strong> {{ item.collaborator.first_name }} {{ item.collaborator.last_name }} {{ item.collaborator.maternal_last_name }}</div>
             <div><strong>Rut:</strong> {{ item.collaborator.rut }}</div>
-            <div><strong>Cargo:</strong> ____________________</div>
+            <div>
+              <strong>Área:</strong>
+              @for (area of areas(); track area.id_area) {
+                {{ area.name }}@if (!$last) {, }
+              }
+            </div>
             <div>
               <strong>Centro de trabajo:</strong>
               @for (place of item.collaborator.work_places; track place.id_work_place) {

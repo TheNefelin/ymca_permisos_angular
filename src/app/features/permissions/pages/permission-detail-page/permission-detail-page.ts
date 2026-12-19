@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Area } from '@features/areas/models/area-models';
 import { PermissionById, PermissionSummary } from '@features/permissions/models/permission-models';
 import { PermissionService } from '@features/permissions/services/permission-service';
 import { ButtonComponent } from '@shared/components/button-component/button-component';
@@ -35,6 +36,15 @@ export class PermissionDetailPage {
   protected readonly year = computed<number | null>(() => {
     const details = this.permission()?.details ?? [];
     return details.length ? Number(details[0].permission_date.slice(0, 4)) : null;
+  });
+
+  /** Áreas distintas de los lugares de trabajo del colaborador. */
+  protected readonly areas = computed<Area[]>(() => {
+    const unique = new Map<number, Area>();
+    for (const workPlace of this.permission()?.collaborator.work_places ?? []) {
+      unique.set(workPlace.area.id_area, workPlace.area);
+    }
+    return [...unique.values()];
   });
 
   protected readonly summaryRX = rxResource({
