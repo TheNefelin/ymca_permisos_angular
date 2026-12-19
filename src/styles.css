@@ -9,6 +9,7 @@
 :root,
 /* Ajustes de color del tema light (valores de partida, fáciles de retocar). */
 [data-theme='light'] {
+  --color-accent-content: oklch(98% 0.01 240);
   --color-primary: oklch(71.26% 0.1331 228.94);
   --color-primary-content: oklch(98% 0.01 240);
   --color-success: oklch(52% 0.15 162);

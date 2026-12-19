@@ -2,101 +2,106 @@
     <h3 class="font-bold text-lg">{{ model() ? 'Editar colaborador' : 'Nuevo colaborador' }}</h3>
 
     <form class="py-4" (ngSubmit)="onSubmit()">
-      <fieldset class="fieldset">
-        <legend class="fieldset-legend">RUT</legend>
-        <input
-          class="input input-accent w-full"
-          [class.input-error]="fieldErrors()['rut']"
-          type="text"
-          placeholder="12345678-9"
-          name="rut"
-          maxlength="12"
-          autocomplete="off"
-          [ngModel]="formData().rut"
-          (ngModelChange)="onRutChange($event)"
-          (blur)="onRutBlur()" />
-        @if (fieldErrors()['rut']) {
-          <p class="text-error text-xs">{{ fieldErrors()['rut'] }}</p>
-        }
-      </fieldset>
-
-      <fieldset class="fieldset">
-        <legend class="fieldset-legend">Nombre</legend>
-        <input
-          class="input input-accent w-full"
-          [class.input-error]="fieldErrors()['firstName']"
-          type="text"
-          name="first_name"
-          maxlength="100"
-          autocomplete="given-name"
-          [ngModel]="formData().firstName"
-          (ngModelChange)="onNameChange('firstName', $event)" />
-        @if (fieldErrors()['firstName']) {
-          <p class="text-error text-xs">{{ fieldErrors()['firstName'] }}</p>
-        }
-      </fieldset>
-
-      <fieldset class="fieldset">
-        <legend class="fieldset-legend">Apellido paterno</legend>
-        <input
-          class="input input-accent w-full"
-          [class.input-error]="fieldErrors()['lastName']"
-          type="text"
-          name="last_name"
-          maxlength="100"
-          autocomplete="family-name"
-          [ngModel]="formData().lastName"
-          (ngModelChange)="onNameChange('lastName', $event)" />
-        @if (fieldErrors()['lastName']) {
-          <p class="text-error text-xs">{{ fieldErrors()['lastName'] }}</p>
-        }
-      </fieldset>
-
-      <fieldset class="fieldset">
-        <legend class="fieldset-legend">Apellido materno (opcional)</legend>
-        <input
-          class="input input-accent w-full"
-          type="text"
-          name="maternal_last_name"
-          maxlength="100"
-          autocomplete="off"
-          [ngModel]="formData().maternalLastName"
-          (ngModelChange)="onNameChange('maternalLastName', $event)" />
-      </fieldset>
-
-      <fieldset class="fieldset">
-        <legend class="fieldset-legend">Estatus sindical</legend>
-        <select
-          class="select select-accent w-full"
-          [class.select-error]="fieldErrors()['unionStatus']"
-          name="union_status"
-          [ngModel]="formData().unionStatusId"
-          (ngModelChange)="onUnionStatusChange($event)">
-          <option [value]="0" disabled>Selecciona un estatus</option>
-          @for (status of unionStatuses(); track status.id_union_status) {
-            <option [value]="status.id_union_status">{{ status.name }} ({{ status.days }} días)</option>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">RUT</legend>
+          <input
+            class="input input-accent w-full"
+            [class.input-error]="fieldErrors()['rut']"
+            type="text"
+            placeholder="12345678-9"
+            name="rut"
+            maxlength="12"
+            autocomplete="off"
+            [ngModel]="formData().rut"
+            (ngModelChange)="onRutChange($event)"
+            (blur)="onRutBlur()" />
+          @if (fieldErrors()['rut']) {
+            <p class="text-error text-xs">{{ fieldErrors()['rut'] }}</p>
           }
-        </select>
-        @if (fieldErrors()['unionStatus']) {
-          <p class="text-error text-xs">{{ fieldErrors()['unionStatus'] }}</p>
-        }
-      </fieldset>
-
-
-      <fieldset class="fieldset">
-        <legend class="fieldset-legend">Área</legend>
-        <select
-          class="select select-accent w-full"
-          name="area"
-          [ngModel]="areaId()"
-          (ngModelChange)="onAreaChange($event)">
-          <option [value]="0" disabled>Selecciona un área</option>
-          @for (area of areas(); track area.id_area) {
-            <option [value]="area.id_area">{{ area.name }}</option>
+        </fieldset>
+  
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Nombre</legend>
+          <input
+            class="input input-accent w-full"
+            [class.input-error]="fieldErrors()['firstName']"
+            type="text"
+            name="first_name"
+            maxlength="100"
+            autocomplete="given-name"
+            [ngModel]="formData().firstName"
+            (ngModelChange)="onNameChange('firstName', $event)" />
+          @if (fieldErrors()['firstName']) {
+            <p class="text-error text-xs">{{ fieldErrors()['firstName'] }}</p>
           }
-        </select>
-      </fieldset>
-
+        </fieldset>
+      </div>
+     
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Apellido paterno</legend>
+          <input
+            class="input input-accent w-full"
+            [class.input-error]="fieldErrors()['lastName']"
+            type="text"
+            name="last_name"
+            maxlength="100"
+            autocomplete="family-name"
+            [ngModel]="formData().lastName"
+            (ngModelChange)="onNameChange('lastName', $event)" />
+          @if (fieldErrors()['lastName']) {
+            <p class="text-error text-xs">{{ fieldErrors()['lastName'] }}</p>
+          }
+        </fieldset>
+  
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Apellido materno (opcional)</legend>
+          <input
+            class="input input-accent w-full"
+            type="text"
+            name="maternal_last_name"
+            maxlength="100"
+            autocomplete="off"
+            [ngModel]="formData().maternalLastName"
+            (ngModelChange)="onNameChange('maternalLastName', $event)" />
+        </fieldset>
+      </div>
+     
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Estatus sindical</legend>
+          <select
+            class="select select-accent w-full"
+            [class.select-error]="fieldErrors()['unionStatus']"
+            name="union_status"
+            [ngModel]="formData().unionStatusId"
+            (ngModelChange)="onUnionStatusChange($event)">
+            <option [value]="0" disabled>Selecciona un estatus</option>
+            @for (status of unionStatuses(); track status.id_union_status) {
+              <option [value]="status.id_union_status">{{ status.name }} ({{ status.days }} días)</option>
+            }
+          </select>
+          @if (fieldErrors()['unionStatus']) {
+            <p class="text-error text-xs">{{ fieldErrors()['unionStatus'] }}</p>
+          }
+        </fieldset>
+  
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend">Área</legend>
+          <select
+            class="select select-accent w-full"
+            name="area"
+            [ngModel]="areaId()"
+            (ngModelChange)="onAreaChange($event)">
+            <option [value]="0" disabled>Selecciona un área</option>
+            @for (area of areas(); track area.id_area) {
+              <option [value]="area.id_area">{{ area.name }}</option>
+            }
+          </select>
+        </fieldset>
+      </div>
+      
       <fieldset class="fieldset">
         <legend class="fieldset-legend">Lugares de trabajo</legend>
         <div class="flex flex-wrap items-center gap-2">
@@ -118,7 +123,7 @@
             (clicked)="addWorkPlace()" />
         </div>
 
-        <div class="mt-2 flex flex-wrap gap-1">
+        <div class="mt-2 grid grid-cols-1 gap-1">
           @for (id of formData().workPlaceIds; track id) {
             <span class="badge badge-soft badge-primary gap-1">
               {{ workPlaceName(id) }}
