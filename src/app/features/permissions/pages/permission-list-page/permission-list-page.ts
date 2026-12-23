@@ -60,17 +60,12 @@ export class PermissionListPage {
   });
 
   protected readonly permissionListRX = rxResource({
-    params: () => {
-      const collaborator = this.selectedCollaborator();
-      return collaborator
-        ? {
-            collaboratorId: collaborator.id_collaborator,
-            year: this.yearMode() === 'year' ? this.selectedYear() : null,
-            page: this.pagination.currentPage(),
-            limit: this.pagination.limit(),
-          }
-        : undefined;
-    },
+    params: () => ({
+      collaboratorId: this.selectedCollaborator()?.id_collaborator ?? null,
+      year: this.yearMode() === 'year' ? this.selectedYear() : null,
+      page: this.pagination.currentPage(),
+      limit: this.pagination.limit(),
+    }),
     stream: ({ params }) =>
       this.permissionService.getPermissions(params.collaboratorId, params.year, params.page, params.limit),
   });

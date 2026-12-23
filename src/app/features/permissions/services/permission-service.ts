@@ -10,9 +10,10 @@ export class PermissionService {
   private readonly apiService = inject(ApiService);
 
   getPermissions(
-    collaboratorId: number, year: number | null, page = 1, limit = 10,
+    collaboratorId: number | null, year: number | null, page = 1, limit = 10,
   ): Observable<PaginationResponse<Permission>> {
-    let endpoint = `${API_ENDPOINTS.PERMISSIONS}?collaborator_id=${collaboratorId}&page=${page}&limit=${limit}`;
+    let endpoint = `${API_ENDPOINTS.PERMISSIONS}?page=${page}&limit=${limit}`;
+    if (collaboratorId) endpoint += `&collaborator_id=${collaboratorId}`;
     if (year) endpoint += `&year=${year}`;
     return this.apiService.get<PaginationResponse<Permission>>(endpoint);
   }

@@ -90,6 +90,9 @@
           <table class="table">
             <thead>
               <tr>
+                @if (!selectedCollaborator()) {
+                  <th>Colaborador</th>
+                }
                 <th>Fecha</th>
                 <th class="w-full">Jornada</th>                
                 <th>Días</th>
@@ -101,6 +104,11 @@
             <tbody>
               @for (item of permissions.dataList(); track item.id_permission) {
                 <tr class="hover:bg-base-200">
+                  @if (!selectedCollaborator()) {
+                    <td class="py-1 whitespace-nowrap">
+                      {{ item.collaborator.rut }} · {{ item.collaborator.first_name }} {{ item.collaborator.last_name }}
+                    </td>
+                  }
                   <td class="py-1 whitespace-nowrap">
                     @for (detail of item.details; track detail.id_permission_detail) {
                       <div class="text-xs">{{ detail.permission_date }}</div>
@@ -124,12 +132,18 @@
                   <td class="py-1 whitespace-nowrap">
                     <div class="flex gap-1 justify-end">
                       @if (item.permission_status.is_operational) {
-                        <app-button-component icon="print" (clicked)="onDetail(item)" />
                         @if (!item.permission_status.counts_toward_limit && isAdmin()) {
-                          <app-button-component icon="save" (clicked)="onGrant(item)" />
+                          <div class="tooltip" data-tip="Conceder">
+                            <app-button-component icon="save" (clicked)="onGrant(item)" />
+                          </div>
                         }
+                        <div class="tooltip" data-tip="Imprimir">
+                          <app-button-component icon="print" (clicked)="onDetail(item)" />
+                        </div>
                         @if (canManage() && (isAdmin() || !item.permission_status.counts_toward_limit)) {
-                          <app-button-component icon="cancel" (clicked)="onCancel(item)" />
+                          <div class="tooltip" data-tip="Cancelar">
+                            <app-button-component icon="cancel" (clicked)="onCancel(item)" />
+                          </div>
                         }
                       }
                     </div>
@@ -137,7 +151,7 @@
                 </tr>
               } @empty {
                 <tr>
-                  <td colspan="6" class="text-center opacity-60 py-6">{{ selectedCollaborator() ? 'Sin permisos registrados para este año.' : 'Selecciona un colaborador para ver sus permisos.' }}</td>
+                  <td [attr.colspan]="selectedCollaborator() ? 6 : 7" class="text-center opacity-60 py-6">{{ selectedCollaborator() ? 'Sin permisos registrados para este año.' : 'No hay permisos solicitados.' }}</td>
                 </tr>
               }
             </tbody>

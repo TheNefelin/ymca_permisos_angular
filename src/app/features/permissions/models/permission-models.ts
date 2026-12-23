@@ -20,8 +20,16 @@ export interface PermissionDetail {
   permission_period: PermissionPeriod;
 }
 
+export interface PermissionCollaboratorSummary {
+  id_collaborator: number;
+  rut: string;
+  first_name: string;
+  last_name: string;
+}
+
 export interface Permission {
   id_permission: number;
+  collaborator: PermissionCollaboratorSummary;
   permission_status: PermissionStatus;
   details: PermissionDetail[];
   total_days: number;
