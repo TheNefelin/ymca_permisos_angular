@@ -50,9 +50,6 @@ export class PermissionListPage {
     return role === USER_ROLE.ADMIN || role === USER_ROLE.DIRECTOR || role === USER_ROLE.SECRETARY;
   });
 
-  private readonly currentYear = new Date().getFullYear();
-  protected readonly years = Array.from({ length: 6 }, (_, i) => this.currentYear - i);
-
   // FETCH-SERVICES-STATES --------------------------------------------------
   protected readonly collaboratorCatalogRX = rxResource({
     params: () => 1,
@@ -109,7 +106,15 @@ export class PermissionListPage {
   }
 
   protected onYearChange(event: Event): void {
-    this.selectedYear.set(Number((event.target as HTMLSelectElement).value));
+    const input = event.target as HTMLInputElement;
+    const year = Math.trunc(Number(input.value));
+    // Solo años válidos (alineado con el rango del back): si no, se restaura el actual.
+    if (!Number.isInteger(year) || year < 2000 || year > 2100) {
+      input.value = String(this.selectedYear());
+      return;
+    }
+    input.value = String(year);
+    this.selectedYear.set(year);
     this.pagination.currentPage.set(1);
   }
 

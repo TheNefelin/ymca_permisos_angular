@@ -12,11 +12,18 @@
       [items]="collaboratorItems()"
       [selectedId]="selectedCollaborator()?.id_collaborator ?? undefined"
       (selectedItem)="onCollaboratorSelect($event)" />
-    <select class="select select-accent w-28 shrink-0" [disabled]="yearMode() === 'all'" (change)="onYearChange($event)">
-      @for (year of years; track year) {
-        <option [value]="year" [selected]="year === selectedYear()">{{ year }}</option>
-      }
-    </select>
+    <input
+      type="number"
+      class="input input-accent w-28 shrink-0"
+      placeholder="Año"
+      aria-label="Año"
+      min="2000"
+      max="2100"
+      step="1"
+      inputmode="numeric"
+      [value]="selectedYear()"
+      [disabled]="yearMode() === 'all'"
+      (change)="onYearChange($event)" />
     <app-radio-boolean-component
       class="shrink-0"
       [value]="yearMode() === 'year'"
