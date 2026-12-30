@@ -78,7 +78,9 @@ export class ConfigurationPage {
   protected onDownloadTemplate(): void {
     this.configurationService.getCollaboratorImportTemplate().subscribe({
       next: ({ content }) => {
-        const blob = new Blob([content], { type: 'text/csv;charset=utf-8' });
+        // BOM UTF-8 explícito: Excel lee los acentos bien (con ';' separa columnas).
+        const text = content.startsWith('\ufeff') ? content : `\ufeff${content}`;
+        const blob = new Blob([text], { type: 'text/csv;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
         link.href = url;
